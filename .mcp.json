@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "hwp-metadata": {
+      "command": "python",
+      "args": [
+        "-m",
+        "hwp_metadata_mcp.server"
+      ]
+    }
+  }
+}

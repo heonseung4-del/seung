@@ -1,0 +1,328 @@
+/* ============================================
+   Sidebar Panels
+   ============================================ */
+
+.sidebar {
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    overflow-y: auto;
+    padding: var(--spacing-lg);
+}
+
+.sidebar.left {
+    width: 280px;
+    border-left: none;
+}
+
+.sidebar.right {
+    width: 320px;
+    border-right: none;
+}
+
+.sidebar h2 {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.sidebar h3 {
+    font-size: 1rem;
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+/* ============================================
+   Preset Panel
+   ============================================ */
+
+#preset-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.preset-btn {
+    width: 100%;
+    padding: var(--spacing-md);
+    background: var(--bg-tertiary);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    text-align: left;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.preset-btn:hover {
+    border-color: var(--accent-primary);
+    transform: translateX(4px);
+}
+
+.preset-btn.active {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+.preset-btn i {
+    font-size: 1.2em;
+}
+
+/* ============================================
+   Block Palette
+   ============================================ */
+
+#block-palette {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-sm);
+}
+
+.palette-btn {
+    padding: var(--spacing-md) var(--spacing-sm);
+    background: var(--bg-tertiary);
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.palette-btn:hover {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    transform: scale(1.05);
+}
+
+.palette-btn i {
+    font-size: 1.5em;
+}
+
+/* ============================================
+   Canvas Settings
+   ============================================ */
+
+#canvas-settings {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+#canvas-settings label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+#canvas-settings input,
+#canvas-settings select {
+    width: 100%;
+}
+
+/* ============================================
+   Property Panel
+   ============================================ */
+
+#property-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.property-group {
+    background: var(--bg-tertiary);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+}
+
+.property-group h4 {
+    font-size: 0.95rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--accent-info);
+    font-weight: 600;
+}
+
+.property-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-md);
+}
+
+.property-row:last-child {
+    margin-bottom: 0;
+}
+
+.property-row label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.property-row input,
+.property-row select,
+.property-row textarea {
+    width: 100%;
+}
+
+.property-row textarea {
+    min-height: 60px;
+    resize: vertical;
+}
+
+/* Button Group */
+.btn-group {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.btn-group .btn {
+    flex: 1;
+    justify-content: center;
+}
+
+/* Color Palette */
+.color-palette {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--spacing-xs);
+    margin-top: var(--spacing-xs);
+}
+
+.color-swatch {
+    width: 100%;
+    aspect-ratio: 1;
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.color-swatch:hover {
+    transform: scale(1.1);
+    border-color: var(--text-primary);
+}
+
+.color-swatch.selected {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 2px var(--bg-secondary), 0 0 0 4px var(--accent-primary);
+}
+
+/* Alignment Buttons */
+.align-buttons {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.align-btn {
+    flex: 1;
+    padding: var(--spacing-sm);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.align-btn:hover {
+    background: var(--bg-tertiary);
+}
+
+.align-btn.active {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+/* Delete Button */
+.btn-delete {
+    width: 100%;
+    margin-top: var(--spacing-lg);
+    background: var(--accent-danger);
+}
+
+.btn-delete:hover {
+    background: #bb2d3b;
+}
+
+/* ============================================
+   Preview Panel (Modal)
+   ============================================ */
+
+#preview-modal .modal-body {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: var(--spacing-lg);
+}
+
+.preview-controls {
+    background: var(--bg-tertiary);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.preview-controls h3 {
+    margin-top: 0;
+    margin-bottom: var(--spacing-md);
+}
+
+#sample-data-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.preview-display {
+    display: flex;
+    flex-direction: column;
+}
+
+.preview-display h3 {
+    margin-top: 0;
+    margin-bottom: var(--spacing-md);
+}
+
+#preview-area {
+    flex: 1;
+    background: white;
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    overflow: auto;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Sample Data Input Styling */
+.sample-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.sample-input-group label {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.sample-input-group input {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+}

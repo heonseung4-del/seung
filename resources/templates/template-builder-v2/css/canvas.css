@@ -1,0 +1,315 @@
+/* ============================================
+   Canvas Container
+   ============================================ */
+
+#canvas-container {
+    flex: 1;
+    background: var(--bg-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: auto;
+    padding: var(--spacing-lg);
+}
+
+#canvas-wrapper {
+    position: relative;
+    box-shadow: 0 8px 32px var(--shadow);
+}
+
+#canvas {
+    background: white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+/* Canvas Grid (Optional) */
+#canvas.show-grid {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* ============================================
+   Blocks General Styling
+   ============================================ */
+
+.block {
+    position: absolute;
+    border: 2px solid transparent;
+    cursor: move;
+    transition: border-color var(--transition-fast);
+    user-select: none;
+    pointer-events: auto;
+}
+
+/* Allow click events to bubble up from child elements */
+.block * {
+    cursor: inherit;
+}
+
+.block:hover {
+    border-color: rgba(13, 110, 253, 0.3);
+}
+
+.block.selected {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 1px var(--accent-primary);
+    z-index: 10;
+}
+
+.block.dragging {
+    opacity: 0.7;
+    cursor: grabbing;
+}
+
+/* Resize Handle */
+.block.selected::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 12px;
+    height: 12px;
+    background: var(--accent-primary);
+    cursor: nwse-resize;
+    border-radius: 2px;
+}
+
+/* Block Type Indicator */
+.block::before {
+    content: attr(data-type);
+    position: absolute;
+    top: -20px;
+    left: 0;
+    font-size: 10px;
+    color: var(--accent-primary);
+    background: white;
+    padding: 2px 6px;
+    border-radius: 3px;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+    pointer-events: none;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.block:hover::before,
+.block.selected::before {
+    opacity: 1;
+}
+
+/* ============================================
+   Block Type Specific Styles
+   ============================================ */
+
+/* Text Block */
+.block.text-block {
+    display: flex;
+    align-items: center;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+/* Data Block */
+.block.data-block {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.block.data-block::after {
+    content: '{}';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    font-size: 8px;
+    color: var(--accent-success);
+    background: rgba(25, 135, 84, 0.1);
+    padding: 1px 4px;
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+/* Box Block */
+.block.box-block {
+    /* Box blocks are just containers */
+}
+
+/* Image Block */
+.block.image-block {
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.block.image-block img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.block.image-block.empty {
+    background: repeating-linear-gradient(
+        45deg,
+        #f0f0f0,
+        #f0f0f0 10px,
+        #e0e0e0 10px,
+        #e0e0e0 20px
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.block.image-block.empty::after {
+    content: '📷 이미지 없음';
+    color: #999;
+    font-size: 12px;
+}
+
+/* Table Block */
+.block.table-block {
+    overflow: auto;
+}
+
+.block.table-block table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.block.table-block th,
+.block.table-block td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.block.table-block th {
+    background: #f8f9fa;
+    font-weight: 600;
+}
+
+/* Chart Block */
+.block.chart-block {
+    background: white;
+    padding: 10px;
+}
+
+.block.chart-block canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Progress Block */
+.block.progress-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px;
+    background: transparent;
+}
+
+.progress-container {
+    width: 100%;
+    background: #e9ecef;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 20px;
+    position: relative;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #0d6efd;
+    transition: width var(--transition-normal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.progress-label {
+    margin-top: 4px;
+    font-size: 12px;
+    text-align: center;
+    color: #6c757d;
+}
+
+/* Icon Block */
+.block.icon-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.block.icon-block i {
+    font-size: inherit;
+}
+
+/* ============================================
+   Selection Box (Multi-select)
+   ============================================ */
+
+.selection-box {
+    position: absolute;
+    border: 2px dashed var(--accent-primary);
+    background: rgba(13, 110, 253, 0.1);
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* ============================================
+   Guide Lines (Snapping)
+   ============================================ */
+
+.guide-line {
+    position: absolute;
+    background: var(--accent-danger);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.guide-line.horizontal {
+    height: 1px;
+    left: 0;
+    right: 0;
+}
+
+.guide-line.vertical {
+    width: 1px;
+    top: 0;
+    bottom: 0;
+}
+
+/* ============================================
+   Canvas Rulers (Optional)
+   ============================================ */
+
+.ruler {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    font-size: 10px;
+    position: absolute;
+}
+
+.ruler.horizontal {
+    top: 0;
+    left: 30px;
+    right: 0;
+    height: 30px;
+}
+
+.ruler.vertical {
+    left: 0;
+    top: 30px;
+    bottom: 0;
+    width: 30px;
+}

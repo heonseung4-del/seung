@@ -1,0 +1,2375 @@
+{
+  "고2 방정식과 부등식 활용 mini": {
+    "answer_key": {
+      "1": [
+        2
+      ],
+      "2": [
+        2
+      ],
+      "3": [
+        2
+      ],
+      "4": [
+        5
+      ],
+      "5": [
+        5
+      ],
+      "6": [
+        1
+      ],
+      "7": [
+        4
+      ],
+      "8": [
+        1
+      ],
+      "9": [
+        5
+      ],
+      "10": [
+        1
+      ]
+    },
+    "subjective_answers": {},
+    "created_at": "2025-11-02 19:39:27",
+    "question_metadata": {
+      "1": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "함수의 증가와 감소, 극대와 극소",
+        "type": "그래프형",
+        "difficulty": 4,
+        "keywords": [
+          "사차함수",
+          "실근의 개수",
+          "극값",
+          "그래프"
+        ],
+        "solution_strategy": "도함수를 이용한 사차함수의 극값 분석과 실근 조건 활용"
+      },
+      "2": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "함수의 증가와 감소, 극대와 극소",
+        "type": "응용형",
+        "difficulty": 3,
+        "keywords": [
+          "삼차함수",
+          "양근의 개수",
+          "도함수",
+          "극값"
+        ],
+        "solution_strategy": "도함수로 극값을 구하고 자연수 k에 따른 양근 개수 판별"
+      },
+      "3": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "함수의 증가와 감소, 극대와 극소",
+        "type": "응용형",
+        "difficulty": 4,
+        "keywords": [
+          "삼차함수",
+          "평행이동",
+          "실근의 개수",
+          "도함수"
+        ],
+        "solution_strategy": "평행이동 조건으로 함수 결정 후 도함수로 실근 조건 분석"
+      },
+      "4": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "함수의 증가와 감소, 극대와 극소",
+        "type": "계산형",
+        "difficulty": 4,
+        "keywords": [
+          "부등식",
+          "사차함수",
+          "최솟값",
+          "도함수"
+        ],
+        "solution_strategy": "두 함수의 차를 새 함수로 정의하고 도함수로 최솟값 조건 도출"
+      },
+      "5": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "함수의 증가와 감소, 극대와 극소",
+        "type": "응용형",
+        "difficulty": 3,
+        "keywords": [
+          "부등식",
+          "삼차함수",
+          "최솟값",
+          "도함수"
+        ],
+        "solution_strategy": "삼차함수의 최솟값을 도함수로 구하고 부등식 조건 적용"
+      },
+      "6": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "함수의 증가와 감소, 극대와 극소",
+        "type": "응용형",
+        "difficulty": 3,
+        "keywords": [
+          "부등식",
+          "사차함수",
+          "최댓값",
+          "도함수"
+        ],
+        "solution_strategy": "도함수로 사차함수의 최댓값 구하고 부등식 성립 조건 판별"
+      },
+      "7": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "속도와 가속도",
+        "type": "응용형",
+        "difficulty": 2,
+        "keywords": [
+          "속도",
+          "가속도",
+          "위치함수",
+          "미분"
+        ],
+        "solution_strategy": "위치함수를 두 번 미분하여 가속도 구하기"
+      },
+      "8": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "속도와 가속도",
+        "type": "응용형",
+        "difficulty": 3,
+        "keywords": [
+          "속도",
+          "운동방향",
+          "위치함수",
+          "극값"
+        ],
+        "solution_strategy": "속도가 0이 되는 시각을 찾고 두 번째 시각의 위치 계산"
+      },
+      "9": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "속도와 가속도",
+        "type": "개념형",
+        "difficulty": 2,
+        "keywords": [
+          "속도",
+          "가속도",
+          "최고높이",
+          "연직운동"
+        ],
+        "solution_strategy": "위치함수를 미분하여 속도와 가속도 구하고 물리적 의미 해석"
+      },
+      "10": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "함수의 증가와 감소, 극대와 극소",
+        "type": "추론형",
+        "difficulty": 5,
+        "keywords": [
+          "삼차함수",
+          "이차함수",
+          "합성함수",
+          "극값",
+          "실근의 개수"
+        ],
+        "solution_strategy": "주어진 세 조건을 이용하여 삼차함수의 극값 위치와 크기 결정"
+      }
+    }
+  },
+  "1025고1함수mini": {
+    "answer_key": {
+      "1": [
+        5
+      ],
+      "2": [
+        3
+      ],
+      "3": [
+        2
+      ],
+      "4": [
+        2,
+        5
+      ],
+      "5": [
+        4
+      ],
+      "6": [
+        4
+      ],
+      "7": [
+        3
+      ],
+      "8": [
+        3
+      ],
+      "9": [
+        5
+      ],
+      "10": [
+        3
+      ]
+    },
+    "subjective_answers": {},
+    "created_at": "2025-10-27 03:27:03",
+    "question_metadata": {
+      "1": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "함수의 정의와 성질",
+        "type": "개념형",
+        "difficulty": 2,
+        "keywords": [
+          "함수의 정의",
+          "정의역",
+          "공역",
+          "치역",
+          "함수의 조건"
+        ],
+        "solution_strategy": "각 대응에서 함숫값의 범위가 공역에 포함되는지 확인"
+      },
+      "2": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "함수의 연산",
+        "type": "계산형",
+        "difficulty": 3,
+        "keywords": [
+          "함수값",
+          "이차방정식",
+          "근과 계수의 관계",
+          "유리수와 무리수"
+        ],
+        "solution_strategy": "이차방정식의 근과 계수의 관계를 이용하여 함숫값 계산"
+      },
+      "3": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "함수의 합성",
+        "type": "개념형",
+        "difficulty": 3,
+        "keywords": [
+          "합성함수",
+          "함수의 같음",
+          "함숫값",
+          "정의역"
+        ],
+        "solution_strategy": "각 원소에 대한 합성함수의 값을 계산하여 비교"
+      },
+      "4": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "일대일대응",
+        "type": "해석형",
+        "difficulty": 3,
+        "keywords": [
+          "일대일대응",
+          "단사함수",
+          "전사함수",
+          "함수의 그래프"
+        ],
+        "solution_strategy": "각 함수가 일대일 대응인지 반례를 통해 판정"
+      },
+      "5": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "함수의 정의와 성질",
+        "type": "개념형",
+        "difficulty": 1,
+        "keywords": [
+          "함수",
+          "정의역",
+          "공역",
+          "치역",
+          "대응"
+        ],
+        "solution_strategy": "함수의 정의역, 공역, 치역의 개념을 정확히 이해"
+      },
+      "6": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "함수의 그래프",
+        "type": "그래프형",
+        "difficulty": 2,
+        "keywords": [
+          "함수의 그래프",
+          "수직선 검사",
+          "함수의 조건"
+        ],
+        "solution_strategy": "수직선이 그래프와 한 점에서만 만나는지 확인"
+      },
+      "7": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "함수의 정의와 성질",
+        "type": "응용형",
+        "difficulty": 3,
+        "keywords": [
+          "함수",
+          "대응",
+          "치역",
+          "최댓값",
+          "일의 자리"
+        ],
+        "solution_strategy": "함숫값의 조건을 만족하는 순서쌍을 찾아 최댓값 계산"
+      },
+      "8": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "함수의 같음",
+        "type": "추론형",
+        "difficulty": 3,
+        "keywords": [
+          "함수의 같음",
+          "정의역",
+          "절댓값",
+          "부분집합"
+        ],
+        "solution_strategy": "두 함수가 같기 위한 정의역의 조건을 만족하는 집합의 개수"
+      },
+      "9": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "함수의 정의 조건",
+        "type": "응용형",
+        "difficulty": 4,
+        "keywords": [
+          "함수",
+          "일차함수",
+          "정의역",
+          "공역",
+          "치역"
+        ],
+        "solution_strategy": "치역이 공역에 포함되도록 하는 기울기의 범위 결정"
+      },
+      "10": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "함수의 주기성",
+        "type": "응용형",
+        "difficulty": 3,
+        "keywords": [
+          "함수",
+          "주기함수",
+          "함숫값",
+          "이차함수"
+        ],
+        "solution_strategy": "주기성 조건을 이용하여 함수를 반복적으로 적용"
+      }
+    }
+  },
+  "1027 고1 함수 part2 mini": {
+    "answer_key": {
+      "1": [
+        1
+      ],
+      "2": [
+        5
+      ],
+      "3": [
+        3
+      ],
+      "4": [
+        3
+      ],
+      "5": [
+        1
+      ],
+      "6": [
+        1
+      ],
+      "7": [
+        5
+      ],
+      "8": [
+        2
+      ],
+      "9": [
+        3
+      ],
+      "10": [
+        5
+      ]
+    },
+    "subjective_answers": {},
+    "created_at": "2025-10-27 15:21:16",
+    "question_metadata": {
+      "1": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "일대일대응",
+        "type": "해석형",
+        "difficulty": 3,
+        "keywords": [
+          "일대일대응",
+          "절댓값함수",
+          "그래프",
+          "정수 조건"
+        ],
+        "solution_strategy": "절댓값함수의 그래프 개형을 분석하여 일대일대응 조건 파악"
+      },
+      "2": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "일대일함수",
+        "type": "해석형",
+        "difficulty": 3,
+        "keywords": [
+          "일대일함수",
+          "이차함수",
+          "정의역",
+          "최솟값"
+        ],
+        "solution_strategy": "이차함수의 축과 정의역의 관계로 일대일함수 조건 도출"
+      },
+      "3": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "항등함수",
+        "type": "계산형",
+        "difficulty": 3,
+        "keywords": [
+          "항등함수",
+          "함수의 합성",
+          "미정계수법"
+        ],
+        "solution_strategy": "항등함수 조건을 이용한 연립방정식 수립 및 해결"
+      },
+      "4": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "일대일대응과 항등함수",
+        "type": "개념형",
+        "difficulty": 2,
+        "keywords": [
+          "일대일대응",
+          "항등함수",
+          "상수함수",
+          "함수의 개수"
+        ],
+        "solution_strategy": "각 함수 유형의 정의를 이용한 경우의 수 계산"
+      },
+      "5": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "일대일대응",
+        "type": "추론형",
+        "difficulty": 4,
+        "keywords": [
+          "일대일대응",
+          "함수 조건",
+          "경우의 수",
+          "대칭성"
+        ],
+        "solution_strategy": "주어진 조건을 만족하는 함수 개수 구하기"
+      },
+      "6": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "합성함수",
+        "type": "계산형",
+        "difficulty": 2,
+        "keywords": [
+          "합성함수"
+        ],
+        "solution_strategy": "합성함수의 값 구하기"
+      },
+      "7": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "합성함수",
+        "type": "계산형",
+        "difficulty": 4,
+        "keywords": [
+          "합성함수",
+          "함수의 대응",
+          "항등함수"
+        ],
+        "solution_strategy": "합성함수 조건을 이용한 함수 값 구하기"
+      },
+      "8": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "합성함수",
+        "type": "추론형",
+        "difficulty": 3,
+        "keywords": [
+          "합성함수",
+          "반복 합성",
+          "주기성",
+          "패턴 분석"
+        ],
+        "solution_strategy": "반복 합성된 함수의 주기성을 찾아 값 계산"
+      },
+      "9": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "합성함수의 그래프",
+        "type": "그래프형",
+        "difficulty": 4,
+        "keywords": [
+          "합성함수",
+          "그래프",
+          "치역과 정의역",
+          "개형"
+        ],
+        "solution_strategy": "내부 함수의 치역을 파악하여 외부 함수에 대입한 합성함수 그래프 작도"
+      },
+      "10": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "합성함수의 성질",
+        "type": "응용형",
+        "difficulty": 5,
+        "keywords": [
+          "합성함수",
+          "절댓값함수",
+          "방정식",
+          "실근의 합"
+        ],
+        "solution_strategy": "절댓값함수의 그래프와 직선의 교점을 이용한 방정식 해석"
+      }
+    }
+  },
+  "[2025 2학기 내신대비] 함수의 그래프 part2": {
+    "answer_key": {
+      "1": [
+        4
+      ],
+      "2": [
+        5
+      ],
+      "3": [
+        2
+      ],
+      "4": [
+        4
+      ],
+      "5": [
+        5
+      ],
+      "6": [
+        3
+      ],
+      "7": [
+        1
+      ],
+      "8": [
+        3
+      ],
+      "9": [
+        5
+      ],
+      "10": [
+        5
+      ]
+    },
+    "subjective_answers": {},
+    "created_at": "2025-10-29 16:03:51",
+    "question_metadata": {
+      "1": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "함수의 증가와 감소, 극대와 극소",
+        "type": "응용형",
+        "difficulty": 3,
+        "keywords": [
+          "삼차함수",
+          "최댓값",
+          "도함수",
+          "증가와 감소"
+        ],
+        "solution_strategy": "도함수를 이용한 증가감소 판정과 경계값 비교로 최댓값 결정"
+      },
+      "2": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "함수의 증가와 감소, 극대와 극소",
+        "type": "응용형",
+        "difficulty": 4,
+        "keywords": [
+          "합성함수",
+          "최솟값",
+          "절댓값함수",
+          "극값"
+        ],
+        "solution_strategy": "절댓값함수의 치역과 합성함수 g(f(x))의 극값 분석"
+      },
+      "3": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "방정식에의 활용",
+        "type": "그래프형",
+        "difficulty": 3,
+        "keywords": [
+          "삼차방정식",
+          "실근의 개수",
+          "극값",
+          "그래프"
+        ],
+        "solution_strategy": "삼차함수의 극댓값과 극솟값의 부호로 양의 실근 개수 판정"
+      },
+      "4": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "함수의 그래프",
+        "type": "그래프형",
+        "difficulty": 3,
+        "keywords": [
+          "삼차함수",
+          "직선과의 교점",
+          "극값",
+          "그래프"
+        ],
+        "solution_strategy": "삼차함수의 극값 계산 후 교점 개수 조건으로 k의 범위 결정"
+      },
+      "5": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "함수의 그래프",
+        "type": "추론형",
+        "difficulty": 4,
+        "keywords": [
+          "절댓값함수",
+          "교점의 개수",
+          "극값",
+          "그래프"
+        ],
+        "solution_strategy": "절댓값함수의 극값 위치에서 교점 개수의 홀짝성 변화 분석"
+      },
+      "6": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "함수의 증가와 감소, 극대와 극소",
+        "type": "응용형",
+        "difficulty": 3,
+        "keywords": [
+          "부등식",
+          "최솟값",
+          "절댓값함수",
+          "극값"
+        ],
+        "solution_strategy": "절댓값함수의 최솟값이 0 이상이 되는 조건 설정"
+      },
+      "7": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "속도와 가속도",
+        "type": "응용형",
+        "difficulty": 3,
+        "keywords": [
+          "위치함수",
+          "속도",
+          "가속도",
+          "도함수"
+        ],
+        "solution_strategy": "위치가 같아지는 시각 계산 후 가속도의 차 구하기"
+      },
+      "8": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "속도와 가속도",
+        "type": "응용형",
+        "difficulty": 4,
+        "keywords": [
+          "위치함수",
+          "거리",
+          "최솟값",
+          "가속도"
+        ],
+        "solution_strategy": "거리함수의 최솟값을 도함수로 구한 후 해당 시각의 가속도 계산"
+      },
+      "9": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "속도와 가속도",
+        "type": "추론형",
+        "difficulty": 3,
+        "keywords": [
+          "위치함수",
+          "속도",
+          "가속도",
+          "운동 방향"
+        ],
+        "solution_strategy": "위치, 속도, 가속도를 각각 계산하여 주어진 명제 검증"
+      },
+      "10": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "속도와 가속도",
+        "type": "응용형",
+        "difficulty": 4,
+        "keywords": [
+          "원뿔",
+          "부피",
+          "변화율",
+          "관련율"
+        ],
+        "solution_strategy": "원뿔 부피 공식과 비례관계 이용한 관련율 계산"
+      }
+    }
+  },
+  "고1 함수 part3 역함": {
+    "answer_key": {
+      "1": [
+        2
+      ],
+      "2": [
+        3
+      ],
+      "3": [
+        3
+      ],
+      "4": [
+        5
+      ],
+      "5": [
+        4
+      ],
+      "6": [
+        2
+      ],
+      "7": [
+        3
+      ],
+      "8": [
+        1
+      ],
+      "9": [
+        3
+      ],
+      "10": [
+        3
+      ]
+    },
+    "subjective_answers": {},
+    "created_at": "2025-10-31 23:58:41",
+    "question_metadata": {
+      "1": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "역함수",
+        "type": "계산형",
+        "difficulty": 3,
+        "keywords": [
+          "역함수",
+          "조각함수",
+          "역함수 값"
+        ],
+        "solution_strategy": "조각함수의 역함수를 각 구간별로 구하여 대입"
+      },
+      "2": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "역함수",
+        "type": "계산형",
+        "difficulty": 4,
+        "keywords": [
+          "역함수",
+          "합성함수",
+          "절댓값함수"
+        ],
+        "solution_strategy": "역함수 조건으로 k값 구한 후 합성함수 계산"
+      },
+      "3": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "역함수",
+        "type": "해석형",
+        "difficulty": 4,
+        "keywords": [
+          "역함수",
+          "일차함수",
+          "그래프 일치",
+          "대칭"
+        ],
+        "solution_strategy": "함수와 역함수 그래프가 일치하는 조건 활용"
+      },
+      "4": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "역함수",
+        "type": "응용형",
+        "difficulty": 5,
+        "keywords": [
+          "역함수 존재조건",
+          "일대일대응",
+          "이차함수"
+        ],
+        "solution_strategy": "역함수 존재 조건으로 일대일대응 이용하여 a값 결정"
+      },
+      "5": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "역함수",
+        "type": "그래프형",
+        "difficulty": 6,
+        "keywords": [
+          "역함수",
+          "조각함수",
+          "넓이",
+          "대칭"
+        ],
+        "solution_strategy": "함수와 역함수 그래프의 대칭성을 이용한 넓이 계산"
+      },
+      "6": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "역함수",
+        "type": "그래프형",
+        "difficulty": 6,
+        "keywords": [
+          "역함수",
+          "절댓값함수",
+          "넓이",
+          "대칭"
+        ],
+        "solution_strategy": "역함수 그래프를 구간별로 구한 후 대칭성으로 넓이 계산"
+      },
+      "7": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "역함수",
+        "type": "응용형",
+        "difficulty": 7,
+        "keywords": [
+          "역함수",
+          "이차함수",
+          "교점",
+          "판별식"
+        ],
+        "solution_strategy": "함수와 역함수의 교점 조건을 방정식으로 변환하여 판별식 활용"
+      },
+      "8": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "역함수",
+        "type": "응용형",
+        "difficulty": 6,
+        "keywords": [
+          "역함수",
+          "합성함수",
+          "일차함수"
+        ],
+        "solution_strategy": "합성함수의 역함수를 구하고 계수 비교"
+      },
+      "9": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "역함수",
+        "type": "응용형",
+        "difficulty": 5,
+        "keywords": [
+          "역함수",
+          "합성함수",
+          "함수방정식"
+        ],
+        "solution_strategy": "함수방정식에서 역함수와 합성함수 관계식 이용"
+      },
+      "10": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "역함수",
+        "type": "그래프형",
+        "difficulty": 5,
+        "keywords": [
+          "역함수",
+          "합성함수",
+          "그래프",
+          "교점"
+        ],
+        "solution_strategy": "그래프에서 함수값을 읽어 합성함수 계산"
+      }
+    }
+  },
+  "[2025 2학기 내신대비] 부정적분": {
+    "answer_key": {
+      "1": [
+        1
+      ],
+      "2": [
+        5
+      ],
+      "3": [
+        5
+      ],
+      "4": [
+        4
+      ],
+      "5": [
+        1
+      ],
+      "6": [
+        5
+      ],
+      "7": [
+        5
+      ],
+      "8": [
+        4
+      ],
+      "9": [
+        5
+      ],
+      "10": [
+        4
+      ],
+      "11": [
+        5
+      ],
+      "12": [
+        3
+      ]
+    },
+    "subjective_answers": {},
+    "created_at": "2025-11-01 16:03:59",
+    "question_metadata": {
+      "1": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "부정적분과 정적분",
+        "minor_unit": "부정적분의 계산",
+        "type": "계산형",
+        "difficulty": 5,
+        "keywords": [
+          "부정적분",
+          "이중적분",
+          "다항함수",
+          "미분"
+        ],
+        "solution_strategy": "이중 부정적분을 순차적으로 계산하여 함수 복원"
+      },
+      "2": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "부정적분과 정적분",
+        "minor_unit": "부정적분의 계산",
+        "type": "계산형",
+        "difficulty": 3,
+        "keywords": [
+          "부정적분",
+          "미분",
+          "다항함수"
+        ],
+        "solution_strategy": "부정적분과 미분의 역관계를 이용한 함수 결정"
+      },
+      "3": {
+        "major_unit": "미적분I-함수의 극한",
+        "middle_unit": "함수의 극한",
+        "minor_unit": "미분계수와 극한",
+        "type": "추론형",
+        "difficulty": 5,
+        "keywords": [
+          "극한",
+          "미분계수",
+          "부정적분",
+          "함수의 연속"
+        ],
+        "solution_strategy": "극한값을 미분계수 정의로 변형하여 상수 결정"
+      },
+      "4": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "미분계수와 도함수",
+        "minor_unit": "부정적분과 미분의 관계",
+        "type": "응용형",
+        "difficulty": 5,
+        "keywords": [
+          "부정적분",
+          "도함수",
+          "곡선과 점",
+          "적분상수"
+        ],
+        "solution_strategy": "도함수를 적분하여 원함수를 구하고 주어진 점으로 상수 결정"
+      },
+      "5": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "부정적분과 정적분",
+        "minor_unit": "부정적분의 활용",
+        "type": "응용형",
+        "difficulty": 6,
+        "keywords": [
+          "일차함수",
+          "부정적분",
+          "적분방정식",
+          "적분상수"
+        ],
+        "solution_strategy": "일차함수를 적분방정식에 대입하여 계수 결정"
+      },
+      "6": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "접선의 방정식",
+        "type": "응용형",
+        "difficulty": 6,
+        "keywords": [
+          "접선의 기울기",
+          "부정적분",
+          "이차방정식",
+          "근과 계수"
+        ],
+        "solution_strategy": "도함수를 적분하여 함수를 구하고 방정식의 근의 합 조건 활용"
+      },
+      "7": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "미분계수와 도함수",
+        "minor_unit": "도함수의 정의",
+        "type": "추론형",
+        "difficulty": 5,
+        "keywords": [
+          "미분가능",
+          "함수방정식",
+          "도함수",
+          "극한"
+        ],
+        "solution_strategy": "함수방정식을 미분하여 도함수 조건으로 함수값 결정"
+      },
+      "8": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "부정적분과 정적분",
+        "minor_unit": "부정적분의 활용",
+        "type": "응용형",
+        "difficulty": 7,
+        "keywords": [
+          "일차함수",
+          "부정적분",
+          "적분방정식",
+          "연립방정식"
+        ],
+        "solution_strategy": "두 일차함수의 적분 조건식을 세워 연립방정식으로 해결"
+      },
+      "9": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "부정적분과 정적분",
+        "minor_unit": "부정적분의 활용",
+        "type": "응용형",
+        "difficulty": 8,
+        "keywords": [
+          "다항함수",
+          "부정적분",
+          "미분",
+          "함수방정식"
+        ],
+        "solution_strategy": "미분과 적분 조건을 동시에 만족하는 다항함수의 차수와 계수 결정"
+      },
+      "10": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "함수의 극대와 극소",
+        "type": "응용형",
+        "difficulty": 6,
+        "keywords": [
+          "삼차함수",
+          "도함수",
+          "극댓값",
+          "극솟값",
+          "부정적분"
+        ],
+        "solution_strategy": "도함수 그래프로 극값 위치를 파악하고 적분으로 함수 복원"
+      },
+      "11": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "함수의 극대와 극소",
+        "type": "응용형",
+        "difficulty": 7,
+        "keywords": [
+          "삼차함수",
+          "극댓값",
+          "극솟값",
+          "부정적분",
+          "도함수"
+        ],
+        "solution_strategy": "극값 조건과 최고차항 계수로 삼차함수 결정"
+      },
+      "12": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "부정적분과 정적분",
+        "minor_unit": "부정적분의 활용",
+        "type": "추론형",
+        "difficulty": 6,
+        "keywords": [
+          "부정적분",
+          "다항함수",
+          "차수",
+          "함수방정식"
+        ],
+        "solution_strategy": "부정적분 조건으로 다항함수의 차수를 제한하고 함수 결정"
+      }
+    }
+  },
+  "고1 함수 part4 종합": {
+    "answer_key": {
+      "1": [
+        1
+      ],
+      "2": [
+        3
+      ],
+      "3": [
+        3
+      ],
+      "4": [
+        3
+      ],
+      "5": [
+        3
+      ],
+      "6": [
+        1
+      ],
+      "7": [
+        4
+      ],
+      "8": [
+        5
+      ],
+      "9": [
+        4
+      ],
+      "10": [
+        2
+      ]
+    },
+    "subjective_answers": {},
+    "created_at": "2025-11-03 16:12:46",
+    "question_metadata": {
+      "1": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "일대일대응",
+        "type": "응용형",
+        "difficulty": 5,
+        "keywords": [
+          "일대일대응",
+          "이차함수",
+          "치역",
+          "정의역"
+        ],
+        "solution_strategy": "이차함수의 그래프 개형과 대칭성을 이용하여 일대일대응 조건 도출"
+      },
+      "2": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "역함수",
+        "type": "계산형",
+        "difficulty": 5,
+        "keywords": [
+          "역함수",
+          "정의역",
+          "치역",
+          "함수의 그래프"
+        ],
+        "solution_strategy": "역함수 구한 후 정의역 조건으로 원함수의 치역 파악"
+      },
+      "3": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "합성함수",
+        "type": "계산형",
+        "difficulty": 4,
+        "keywords": [
+          "합성함수",
+          "나머지",
+          "함수의 반복"
+        ],
+        "solution_strategy": "함수의 반복 적용 패턴을 찾아 주기성 활용"
+      },
+      "4": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "합성함수",
+        "type": "해석형",
+        "difficulty": 6,
+        "keywords": [
+          "합성함수",
+          "이차함수",
+          "대칭성",
+          "방정식의 실근"
+        ],
+        "solution_strategy": "y=x 대칭성을 이용하여 방정식 f(f(x))=x의 근을 두 단계로 분해"
+      },
+      "5": {
+        "major_unit": "공통수학1-다항식과 방정식",
+        "middle_unit": "이차방정식과 이차함수",
+        "minor_unit": "이차함수의 그래프",
+        "type": "응용형",
+        "difficulty": 7,
+        "keywords": [
+          "이차함수",
+          "대칭성",
+          "합성함수",
+          "최솟값"
+        ],
+        "solution_strategy": "대칭조건과 최솟값으로 이차함수 결정 후 합성함수 방정식의 근 분석"
+      },
+      "6": {
+        "major_unit": "공통수학2-경우의 수",
+        "middle_unit": "조합",
+        "minor_unit": "함수의 개수",
+        "type": "추론형",
+        "difficulty": 7,
+        "keywords": [
+          "일대일대응",
+          "함수의 개수",
+          "조건부 경우의 수"
+        ],
+        "solution_strategy": "조건을 만족하는 함숫값 결정 과정을 순열과 부호 선택으로 분해"
+      },
+      "7": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "합성함수",
+        "type": "개념형",
+        "difficulty": 6,
+        "keywords": [
+          "합성함수",
+          "구간별 함수",
+          "함수값 계산"
+        ],
+        "solution_strategy": "구간별로 정의된 함수의 합성을 각 구간에서 계산하여 검증"
+      },
+      "8": {
+        "major_unit": "공통수학1-다항식과 방정식",
+        "middle_unit": "이차방정식과 이차함수",
+        "minor_unit": "이차함수의 최댓값과 최솟값",
+        "type": "응용형",
+        "difficulty": 6,
+        "keywords": [
+          "합성함수",
+          "이차함수",
+          "최댓값",
+          "정의역"
+        ],
+        "solution_strategy": "g(x)의 치역이 f(x)의 정의역 내에서 합성함수의 최댓값 조건 활용"
+      },
+      "9": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "합성함수와 항등함수",
+        "type": "추론형",
+        "difficulty": 6,
+        "keywords": [
+          "합성함수",
+          "항등함수",
+          "함수의 개수"
+        ],
+        "solution_strategy": "f∘f=I 조건에서 f가 대합(involution)임을 파악하여 경우의 수 계산"
+      },
+      "10": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "역함수",
+        "type": "계산형",
+        "difficulty": 5,
+        "keywords": [
+          "역함수",
+          "합성함수",
+          "절댓값 함수"
+        ],
+        "solution_strategy": "역함수 구한 후 합성함수 계산하여 상수 결정"
+      }
+    }
+  },
+  "2025 2학기 내신대비 정적분": {
+    "answer_key": {
+      "1": [
+        5
+      ],
+      "2": [
+        1
+      ],
+      "3": [
+        2
+      ],
+      "4": [
+        1
+      ],
+      "5": [
+        4
+      ],
+      "6": [
+        4
+      ],
+      "7": [
+        5
+      ],
+      "8": [
+        5
+      ],
+      "9": [
+        1
+      ],
+      "10": [
+        3
+      ]
+    },
+    "subjective_answers": {},
+    "created_at": "2025-11-05 19:27:11",
+    "question_metadata": {
+      "1": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "부정적분과 정적분",
+        "minor_unit": "정적분의 계산",
+        "type": "계산형",
+        "difficulty": 3,
+        "keywords": [
+          "정적분",
+          "다항함수",
+          "부정적분",
+          "치환"
+        ],
+        "solution_strategy": "x³f(x)를 전개한 후 항별로 정적분 계산"
+      },
+      "2": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "부정적분과 정적분",
+        "minor_unit": "정적분의 계산",
+        "type": "계산형",
+        "difficulty": 4,
+        "keywords": [
+          "정적분",
+          "부등식",
+          "정적분의 성질",
+          "구간"
+        ],
+        "solution_strategy": "정적분을 계산하여 부등식을 세우고 정수 k의 범위 결정"
+      },
+      "3": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "부정적분과 정적분",
+        "minor_unit": "정적분의 계산",
+        "type": "계산형",
+        "difficulty": 4,
+        "keywords": [
+          "정적분",
+          "절댓값",
+          "구간별 계산",
+          "우함수"
+        ],
+        "solution_strategy": "절댓값을 구간별로 나누어 정적분 계산"
+      },
+      "4": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "부정적분과 정적분",
+        "minor_unit": "정적분의 계산",
+        "type": "응용형",
+        "difficulty": 6,
+        "keywords": [
+          "우함수",
+          "기함수",
+          "정적분의 성질",
+          "대칭성"
+        ],
+        "solution_strategy": "함수의 대칭성을 파악하여 정적분의 성질 활용"
+      },
+      "5": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "부정적분과 정적분",
+        "minor_unit": "정적분과 미분의 관계",
+        "type": "응용형",
+        "difficulty": 5,
+        "keywords": [
+          "정적분으로 정의된 함수",
+          "미분",
+          "부정적분"
+        ],
+        "solution_strategy": "정적분 조건에서 f(t)를 역산하고 f(x)를 구한 후 f(1) 계산"
+      },
+      "6": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "부정적분과 정적분",
+        "minor_unit": "정적분과 미분의 관계",
+        "type": "응용형",
+        "difficulty": 6,
+        "keywords": [
+          "정적분으로 정의된 함수",
+          "미분",
+          "연속성",
+          "함수방정식"
+        ],
+        "solution_strategy": "주어진 등식을 두 번 미분하여 f''(x)를 구하고 적분"
+      },
+      "7": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "함수의 증가와 감소, 극대와 극소",
+        "type": "응용형",
+        "difficulty": 5,
+        "keywords": [
+          "극값",
+          "도함수",
+          "판별식",
+          "이차방정식"
+        ],
+        "solution_strategy": "극값을 갖는 조건으로 도함수의 판별식 이용"
+      },
+      "8": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "미분계수와 도함수",
+        "minor_unit": "미분계수의 정의",
+        "type": "추론형",
+        "difficulty": 7,
+        "keywords": [
+          "극한",
+          "정적분",
+          "미분계수",
+          "로피탈"
+        ],
+        "solution_strategy": "극한식을 미분계수 정의로 변형한 후 계산"
+      },
+      "9": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "부정적분과 정적분",
+        "minor_unit": "정적분과 미분의 관계",
+        "type": "응용형",
+        "difficulty": 7,
+        "keywords": [
+          "함수방정식",
+          "우함수",
+          "기함수",
+          "정적분",
+          "대칭성"
+        ],
+        "solution_strategy": "함수의 대칭성을 파악하고 정적분 조건 활용"
+      },
+      "10": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "부정적분과 정적분",
+        "minor_unit": "정적분과 미분의 관계",
+        "type": "응용형",
+        "difficulty": 8,
+        "keywords": [
+          "정적분으로 정의된 함수",
+          "연속함수",
+          "조건부 함수",
+          "절댓값"
+        ],
+        "solution_strategy": "조건들로부터 f(x)와 g(x)의 형태를 결정하고 정적분 계산"
+      }
+    }
+  },
+  "고1 함수 part4 유리함": {
+    "answer_key": {
+      "1": [
+        2
+      ],
+      "2": [
+        1
+      ],
+      "3": [
+        4
+      ],
+      "4": [
+        1
+      ],
+      "5": [
+        2
+      ],
+      "6": [
+        1
+      ],
+      "7": [
+        1
+      ],
+      "8": [
+        5
+      ],
+      "9": [
+        4
+      ],
+      "10": [
+        5
+      ]
+    },
+    "subjective_answers": {},
+    "created_at": "2025-11-08 00:56:20",
+    "question_metadata": {
+      "1": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "유리식과 유리함수",
+        "minor_unit": "유리함수의 성질",
+        "type": "계산형",
+        "difficulty": 3,
+        "keywords": [
+          "유리함수",
+          "함수값의 합",
+          "부분분수 분해"
+        ],
+        "solution_strategy": "부분분수 분해를 이용한 텔레스코핑 급수 계산"
+      },
+      "2": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "유리식과 유리함수",
+        "minor_unit": "유리함수의 그래프",
+        "type": "응용형",
+        "difficulty": 6,
+        "keywords": [
+          "유리함수",
+          "정의역과 치역",
+          "점근선",
+          "교점"
+        ],
+        "solution_strategy": "정의역과 치역이 같다는 조건으로 점근선 방정식 유도"
+      },
+      "3": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "유리식과 유리함수",
+        "minor_unit": "유리함수의 그래프 평행이동",
+        "type": "해석형",
+        "difficulty": 5,
+        "keywords": [
+          "유리함수",
+          "평행이동",
+          "그래프 변환",
+          "대칭이동"
+        ],
+        "solution_strategy": "유리함수를 변형하여 평행이동 관계 파악"
+      },
+      "4": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "역함수",
+        "type": "응용형",
+        "difficulty": 7,
+        "keywords": [
+          "역함수",
+          "유리함수",
+          "대칭",
+          "점근선"
+        ],
+        "solution_strategy": "역함수와 대칭성 조건을 이용한 미지수 결정"
+      },
+      "5": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "유리식과 유리함수",
+        "minor_unit": "유리함수의 그래프",
+        "type": "해석형",
+        "difficulty": 4,
+        "keywords": [
+          "유리함수",
+          "사분면",
+          "그래프 해석",
+          "절편"
+        ],
+        "solution_strategy": "제3사분면을 지나지 않는 조건으로 상수 범위 결정"
+      },
+      "6": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "유리식과 유리함수",
+        "minor_unit": "유리함수의 그래프",
+        "type": "해석형",
+        "difficulty": 5,
+        "keywords": [
+          "유리함수",
+          "부등식",
+          "그래프",
+          "점근선"
+        ],
+        "solution_strategy": "유리함수의 그래프를 이용한 부등식 해 구간 파악"
+      },
+      "7": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "유리식과 유리함수",
+        "minor_unit": "유리함수의 최댓값과 최솟값",
+        "type": "응용형",
+        "difficulty": 7,
+        "keywords": [
+          "유리함수",
+          "부등식",
+          "최댓값",
+          "그래프"
+        ],
+        "solution_strategy": "주어진 구간에서 직선이 유리함수 그래프 사이에 있는 조건 분석"
+      },
+      "8": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "유리식과 유리함수",
+        "minor_unit": "유리함수의 그래프 평행이동",
+        "type": "추론형",
+        "difficulty": 8,
+        "keywords": [
+          "유리함수",
+          "역함수",
+          "평행이동",
+          "함수 방정식"
+        ],
+        "solution_strategy": "역함수와 평행이동 조건을 동시에 만족하는 상수 결정"
+      },
+      "9": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "유리식과 유리함수",
+        "minor_unit": "유리함수의 그래프",
+        "type": "응용형",
+        "difficulty": 6,
+        "keywords": [
+          "유리함수",
+          "점근선",
+          "거리",
+          "최솟값",
+          "산술기하평균"
+        ],
+        "solution_strategy": "점근선까지의 거리 합을 산술평균과 기하평균으로 최솟값 구하기"
+      },
+      "10": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "유리식과 유리함수",
+        "minor_unit": "유리함수의 활용",
+        "type": "응용형",
+        "difficulty": 8,
+        "keywords": [
+          "유리함수",
+          "직선의 방정식",
+          "삼각형의 넓이",
+          "최솟값"
+        ],
+        "solution_strategy": "직선의 방정식을 유도하고 삼각형 넓이를 변수로 표현하여 최솟값 계산"
+      }
+    }
+  },
+  "[2025 2학기 내신대비] 부정적분 정적분 빠정": {
+    "answer_key": {
+      "1": [
+        4
+      ],
+      "2": [
+        4
+      ],
+      "3": [
+        5
+      ],
+      "4": [
+        5
+      ],
+      "5": [
+        2
+      ],
+      "6": [
+        2
+      ],
+      "7": [
+        3
+      ],
+      "8": [
+        4
+      ],
+      "9": [
+        4
+      ],
+      "10": [
+        4
+      ],
+      "11": [
+        2
+      ],
+      "12": [
+        2
+      ]
+    },
+    "subjective_answers": {},
+    "created_at": "2025-11-08 23:13:49",
+    "question_metadata": {
+      "1": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "미분계수와 도함수",
+        "minor_unit": "도함수의 계산",
+        "type": "계산형",
+        "difficulty": 7,
+        "keywords": [
+          "도함수",
+          "함수의 곱",
+          "연쇄법칙",
+          "조건부 미분"
+        ],
+        "solution_strategy": "주어진 조건식들을 미분하여 미지수 관계식 도출 후 연립"
+      },
+      "2": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "함수의 증가와 감소, 극대와 극소",
+        "type": "그래프형",
+        "difficulty": 6,
+        "keywords": [
+          "도함수",
+          "함수의 그래프",
+          "실근의 개수",
+          "연속함수"
+        ],
+        "solution_strategy": "도함수의 부호 변화로 원함수 그래프 개형 파악 후 실근 개수 판정"
+      },
+      "3": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "미분계수와 도함수",
+        "minor_unit": "도함수의 계산",
+        "type": "추론형",
+        "difficulty": 8,
+        "keywords": [
+          "함수방정식",
+          "도함수",
+          "다항함수",
+          "미분가능성"
+        ],
+        "solution_strategy": "함수방정식에 특정 값 대입 및 미분하여 함수 형태 결정"
+      },
+      "4": {
+        "major_unit": "미적분I-함수의 극한",
+        "middle_unit": "함수의 극한",
+        "minor_unit": "극한값의 계산",
+        "type": "계산형",
+        "difficulty": 5,
+        "keywords": [
+          "극한",
+          "절댓값 함수",
+          "구간별 정의",
+          "좌극한과 우극한"
+        ],
+        "solution_strategy": "절댓값 함수를 구간별로 나누어 극한값 계산"
+      },
+      "5": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "부정적분과 정적분",
+        "minor_unit": "정적분의 계산",
+        "type": "계산형",
+        "difficulty": 5,
+        "keywords": [
+          "정적분",
+          "구간 분할",
+          "연속함수",
+          "정적분의 성질"
+        ],
+        "solution_strategy": "정적분의 구간 가법성을 이용하여 미지 구간의 적분값 계산"
+      },
+      "6": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "부정적분과 정적분",
+        "minor_unit": "정적분의 계산",
+        "type": "계산형",
+        "difficulty": 6,
+        "keywords": [
+          "정적분",
+          "함수방정식",
+          "적분과 미분의 관계"
+        ],
+        "solution_strategy": "주어진 적분방정식을 미분하여 함수 형태 결정 후 적분값 계산"
+      },
+      "7": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "부정적분과 정적분",
+        "minor_unit": "정적분의 계산",
+        "type": "계산형",
+        "difficulty": 6,
+        "keywords": [
+          "정적분",
+          "다항함수",
+          "정적분의 성질",
+          "미분과 적분의 관계"
+        ],
+        "solution_strategy": "정적분 조건식을 미분하여 함수 결정 후 요구값 계산"
+      },
+      "8": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "부정적분과 정적분",
+        "minor_unit": "정적분의 계산",
+        "type": "계산형",
+        "difficulty": 7,
+        "keywords": [
+          "정적분",
+          "다항함수",
+          "적분과 미분의 관계",
+          "함수 결정"
+        ],
+        "solution_strategy": "적분방정식을 미분하여 함수 형태 결정 후 초기조건 활용"
+      },
+      "9": {
+        "major_unit": "미적분I-함수의 극한",
+        "middle_unit": "함수의 극한",
+        "minor_unit": "미분계수의 정의",
+        "type": "계산형",
+        "difficulty": 4,
+        "keywords": [
+          "극한",
+          "미분계수",
+          "도함수",
+          "극한의 정의"
+        ],
+        "solution_strategy": "극한식을 미분계수 정의 형태로 변형하여 계산"
+      },
+      "10": {
+        "major_unit": "미적분I-함수의 극한",
+        "middle_unit": "함수의 극한",
+        "minor_unit": "미분계수의 정의",
+        "type": "계산형",
+        "difficulty": 5,
+        "keywords": [
+          "극한",
+          "미분계수",
+          "도함수",
+          "미분가능성"
+        ],
+        "solution_strategy": "극한식을 미분계수 정의로 변형 후 주어진 조건 대입"
+      },
+      "11": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "함수의 최대와 최소",
+        "type": "응용형",
+        "difficulty": 7,
+        "keywords": [
+          "최댓값",
+          "삼차함수",
+          "구간별 최댓값",
+          "정적분"
+        ],
+        "solution_strategy": "구간별로 삼차함수의 최댓값 함수를 결정하여 정적분 계산"
+      },
+      "12": {
+        "major_unit": "미적분I-미분",
+        "middle_unit": "도함수의 활용",
+        "minor_unit": "함수의 증가와 감소, 극대와 극소",
+        "type": "추론형",
+        "difficulty": 9,
+        "keywords": [
+          "사차함수",
+          "미분가능성",
+          "절댓값 함수",
+          "실근의 개수",
+          "정적분"
+        ],
+        "solution_strategy": "미분불가능 조건과 실근 조건으로 함수 형태 결정 후 정적분 계산"
+      }
+    }
+  },
+  "[2025 2학기 내신대비] 정적분의 활용": {
+    "answer_key": {
+      "1": [
+        4
+      ],
+      "2": [
+        5
+      ],
+      "3": [
+        1
+      ],
+      "4": [
+        2
+      ],
+      "5": [
+        4
+      ],
+      "6": [
+        4
+      ],
+      "7": [
+        2
+      ],
+      "8": [
+        2
+      ],
+      "9": [
+        1
+      ],
+      "10": [
+        1
+      ]
+    },
+    "subjective_answers": {},
+    "created_at": "2025-11-12 17:31:54",
+    "question_metadata": {
+      "1": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "정적분의 활용",
+        "minor_unit": "넓이",
+        "type": "계산형",
+        "difficulty": 4,
+        "keywords": [
+          "정적분",
+          "넓이",
+          "곡선과 직선",
+          "교점"
+        ],
+        "solution_strategy": "곡선과 직선의 교점을 구한 후 정적분으로 넓이 계산"
+      },
+      "2": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "정적분의 활용",
+        "minor_unit": "넓이",
+        "type": "계산형",
+        "difficulty": 5,
+        "keywords": [
+          "정적분",
+          "넓이",
+          "접선",
+          "도함수"
+        ],
+        "solution_strategy": "두 점에서의 접선 방정식을 구하고 교점과 정적분으로 넓이 계산"
+      },
+      "3": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "정적분의 활용",
+        "minor_unit": "넓이",
+        "type": "응용형",
+        "difficulty": 6,
+        "keywords": [
+          "정적분",
+          "넓이",
+          "이등분",
+          "교점"
+        ],
+        "solution_strategy": "전체 넓이를 구한 후 이등분 조건을 이용하여 매개변수 결정"
+      },
+      "4": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "정적분의 활용",
+        "minor_unit": "넓이",
+        "type": "응용형",
+        "difficulty": 7,
+        "keywords": [
+          "정적분",
+          "넓이",
+          "최솟값",
+          "산술평균과 기하평균"
+        ],
+        "solution_strategy": "정적분으로 넓이를 매개변수로 표현 후 산술평균과 기하평균 부등식 적용"
+      },
+      "5": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "정적분의 활용",
+        "minor_unit": "정적분",
+        "type": "해석형",
+        "difficulty": 5,
+        "keywords": [
+          "역함수",
+          "정적분",
+          "대칭성",
+          "넓이"
+        ],
+        "solution_strategy": "역함수의 그래프 대칭성을 이용하여 정적분을 넓이로 해석"
+      },
+      "6": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "정적분의 활용",
+        "minor_unit": "속도와 거리",
+        "type": "응용형",
+        "difficulty": 5,
+        "keywords": [
+          "속도",
+          "위치",
+          "정적분",
+          "구간별 함수"
+        ],
+        "solution_strategy": "구간별로 속도를 적분하여 위치 변화량을 구한 후 합산"
+      },
+      "7": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "정적분의 활용",
+        "minor_unit": "속도와 거리",
+        "type": "응용형",
+        "difficulty": 6,
+        "keywords": [
+          "속도",
+          "위치",
+          "정적분",
+          "그래프",
+          "넓이"
+        ],
+        "solution_strategy": "속도 그래프의 넓이를 이용하여 위치 변화량 계산 후 매개변수 결정"
+      },
+      "8": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "정적분의 활용",
+        "minor_unit": "넓이",
+        "type": "응용형",
+        "difficulty": 6,
+        "keywords": [
+          "정적분",
+          "넓이",
+          "절댓값",
+          "구간별 계산"
+        ],
+        "solution_strategy": "곡선과 x축으로 둘러싸인 넓이를 구간별로 나누어 정적분 계산"
+      },
+      "9": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "정적분의 활용",
+        "minor_unit": "넓이",
+        "type": "응용형",
+        "difficulty": 7,
+        "keywords": [
+          "정적분",
+          "넓이",
+          "삼차함수",
+          "극값",
+          "등식 조건"
+        ],
+        "solution_strategy": "두 영역의 넓이를 정적분으로 표현하고 등식 조건으로 매개변수 결정"
+      },
+      "10": {
+        "major_unit": "미적분II-적분",
+        "middle_unit": "정적분의 활용",
+        "minor_unit": "정적분",
+        "type": "추론형",
+        "difficulty": 8,
+        "keywords": [
+          "정적분",
+          "함수의 성질",
+          "주기성",
+          "평행이동",
+          "대칭성"
+        ],
+        "solution_strategy": "함수의 주기성과 대칭성 조건을 이용하여 평행이동 관계 파악 후 정적분 계산"
+      }
+    }
+  },
+  "2024 영신 고1": {
+    "answer_key": {
+      "1": [
+        1
+      ],
+      "2": [
+        1
+      ],
+      "3": [
+        4
+      ],
+      "4": [
+        4
+      ],
+      "5": [
+        1
+      ],
+      "6": [
+        2
+      ],
+      "7": [
+        4
+      ],
+      "8": [
+        5
+      ],
+      "9": [
+        5
+      ],
+      "10": [
+        3
+      ],
+      "11": [
+        2
+      ],
+      "12": [
+        5
+      ],
+      "13": [
+        2
+      ],
+      "14": [
+        3
+      ],
+      "15": [
+        3
+      ],
+      "16": [
+        1
+      ],
+      "17": [
+        1
+      ],
+      "18": [
+        2
+      ]
+    },
+    "subjective_answers": {
+      "19": "1",
+      "20": "2",
+      "21": "3"
+    },
+    "created_at": "2025-11-17 19:04:18",
+    "question_metadata": {
+      "1": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "합성함수",
+        "type": "계산형",
+        "difficulty": 4,
+        "keywords": [
+          "합성함수",
+          "함수의 값",
+          "일대일대응"
+        ],
+        "solution_strategy": "합성함수의 정의를 이용하여 연립방정식 수립"
+      },
+      "2": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "함수의 값",
+        "type": "계산형",
+        "difficulty": 3,
+        "keywords": [
+          "함수의 값",
+          "일차함수",
+          "연립방정식"
+        ],
+        "solution_strategy": "주어진 함수값 조건을 이용한 미지수 결정"
+      },
+      "3": {
+        "major_unit": "공통수학2-집합과 명제",
+        "middle_unit": "명제",
+        "minor_unit": "필요조건과 충분조건",
+        "type": "개념형",
+        "difficulty": 5,
+        "keywords": [
+          "필요조건",
+          "충분조건",
+          "절댓값 부등식",
+          "조건의 포함관계"
+        ],
+        "solution_strategy": "각 조건의 진리집합을 구하여 포함관계 판정"
+      },
+      "4": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "합성함수",
+        "type": "계산형",
+        "difficulty": 5,
+        "keywords": [
+          "합성함수",
+          "함수의 반복",
+          "자연수 정의역"
+        ],
+        "solution_strategy": "함수를 반복 적용하여 규칙성 발견 후 계산"
+      },
+      "5": {
+        "major_unit": "공통수학2-집합과 명제",
+        "middle_unit": "명제",
+        "minor_unit": "명제의 역과 대우",
+        "type": "추론형",
+        "difficulty": 6,
+        "keywords": [
+          "명제",
+          "대우",
+          "진리집합",
+          "집합의 포함관계"
+        ],
+        "solution_strategy": "대우 관계를 이용하여 집합의 포함관계 도출"
+      },
+      "6": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "유리식과 유리함수",
+        "minor_unit": "유리함수의 그래프",
+        "type": "계산형",
+        "difficulty": 4,
+        "keywords": [
+          "유리함수",
+          "그래프의 평행이동",
+          "함수의 역함수"
+        ],
+        "solution_strategy": "유리함수가 특정 점을 지나는 조건과 역함수 조건 활용"
+      },
+      "7": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "합성함수",
+        "type": "추론형",
+        "difficulty": 6,
+        "keywords": [
+          "합성함수",
+          "항등식",
+          "불변점"
+        ],
+        "solution_strategy": "합성함수의 교환법칙을 만족하는 불변점 찾기"
+      },
+      "8": {
+        "major_unit": "공통수학2-집합과 명제",
+        "middle_unit": "명제",
+        "minor_unit": "명제의 역과 대우",
+        "type": "추론형",
+        "difficulty": 5,
+        "keywords": [
+          "명제",
+          "대우",
+          "논리적 추론",
+          "조건명제"
+        ],
+        "solution_strategy": "주어진 조건명제들의 대우와 삼단논법 활용"
+      },
+      "9": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "무리식과 무리함수",
+        "minor_unit": "무리함수의 그래프",
+        "type": "그래프형",
+        "difficulty": 5,
+        "keywords": [
+          "무리함수",
+          "그래프 변환",
+          "절댓값"
+        ],
+        "solution_strategy": "무리함수의 그래프를 절댓값 변환하여 개형 파악"
+      },
+      "10": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "합성함수",
+        "type": "응용형",
+        "difficulty": 6,
+        "keywords": [
+          "합성함수",
+          "최댓값",
+          "유리함수",
+          "무리함수"
+        ],
+        "solution_strategy": "합성함수의 정의역을 고려하여 최댓값 결정"
+      },
+      "11": {
+        "major_unit": "공통수학2-집합과 명제",
+        "middle_unit": "명제",
+        "minor_unit": "명제와 조건",
+        "type": "응용형",
+        "difficulty": 7,
+        "keywords": [
+          "명제",
+          "이차부등식",
+          "최댓값",
+          "존재명제"
+        ],
+        "solution_strategy": "이차함수의 최댓값이 n 이상이 되는 조건 분석"
+      },
+      "12": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "무리식과 무리함수",
+        "minor_unit": "무리방정식",
+        "type": "해석형",
+        "difficulty": 7,
+        "keywords": [
+          "무리방정식",
+          "실근의 개수",
+          "그래프",
+          "함수의 정의역"
+        ],
+        "solution_strategy": "무리방정식을 그래프의 교점 문제로 변환하여 분석"
+      },
+      "13": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "합성함수",
+        "type": "계산형",
+        "difficulty": 5,
+        "keywords": [
+          "함수의 그래프",
+          "합성함수",
+          "함수의 반복"
+        ],
+        "solution_strategy": "그래프를 이용하여 함수값을 순차적으로 추적"
+      },
+      "14": {
+        "major_unit": "공통수학2-집합과 명제",
+        "middle_unit": "명제",
+        "minor_unit": "증명법",
+        "type": "증명형",
+        "difficulty": 8,
+        "keywords": [
+          "귀류법",
+          "대우",
+          "소수",
+          "인수분해"
+        ],
+        "solution_strategy": "귀류법을 이용한 대우 명제의 증명 과정 완성"
+      },
+      "15": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "역함수",
+        "type": "응용형",
+        "difficulty": 6,
+        "keywords": [
+          "역함수",
+          "그래프",
+          "넓이",
+          "정적분"
+        ],
+        "solution_strategy": "함수와 역함수 그래프로 둘러싸인 도형의 넓이 계산"
+      },
+      "16": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "무리식과 무리함수",
+        "minor_unit": "무리함수의 그래프",
+        "type": "해석형",
+        "difficulty": 6,
+        "keywords": [
+          "무리함수",
+          "직선",
+          "교점",
+          "판별식"
+        ],
+        "solution_strategy": "무리함수와 직선이 두 점에서 만나는 조건 분석"
+      },
+      "17": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "역함수",
+        "type": "응용형",
+        "difficulty": 6,
+        "keywords": [
+          "역함수",
+          "그래프",
+          "절편",
+          "삼각형의 넓이"
+        ],
+        "solution_strategy": "역함수의 절편을 구하여 삼각형 넓이 계산"
+      },
+      "18": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "역함수",
+        "type": "응용형",
+        "difficulty": 8,
+        "keywords": [
+          "역함수",
+          "거리의 최솟값",
+          "무리함수",
+          "최적화"
+        ],
+        "solution_strategy": "함수와 역함수 그래프 위의 두 점 사이 거리 최소화"
+      },
+      "19": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "일대일대응",
+        "type": "증명형",
+        "difficulty": 6,
+        "keywords": [
+          "일대일대응",
+          "일차함수",
+          "정의역과 치역",
+          "조건"
+        ],
+        "solution_strategy": "일대일대응 조건을 만족하는 상수의 범위 결정"
+      },
+      "20": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "유리식과 유리함수",
+        "minor_unit": "유리함수의 그래프",
+        "type": "응용형",
+        "difficulty": 8,
+        "keywords": [
+          "유리함수",
+          "직선",
+          "거리의 곱",
+          "최솟값"
+        ],
+        "solution_strategy": "좌표평면에서 선분 길이의 곱을 함수로 표현하여 최솟값 계산"
+      },
+      "21": {
+        "major_unit": "공통수학2-함수와 그래프",
+        "middle_unit": "함수",
+        "minor_unit": "합성함수",
+        "type": "응용형",
+        "difficulty": 9,
+        "keywords": [
+          "합성함수",
+          "방정식",
+          "실근의 개수",
+          "무리함수"
+        ],
+        "solution_strategy": "합성함수 방정식을 단계적으로 풀어 실근의 합 계산"
+      }
+    }
+  }
+}

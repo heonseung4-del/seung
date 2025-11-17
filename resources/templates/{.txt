@@ -1,0 +1,457 @@
+{
+  "canvas": {
+    "width": 412,
+    "height": 915
+  },
+  "blocks": [
+    {
+      "id": 1,
+      "type": "box",
+      "x": 0,
+      "y": 0,
+      "width": 412,
+      "height": 109,
+      "content": "",
+      "styles": {
+        "fontSize": "16px",
+        "color": "#FFFFFF",
+        "backgroundColor": "#1a202c",
+        "padding": "0px",
+        "borderRadius": "0px",
+        "borderWidth": "0px",
+        "borderColor": "#000000",
+        "textAlign": "center",
+        "fontWeight": "normal"
+      }
+    },
+    {
+      "id": 2,
+      "type": "text",
+      "x": 34,
+      "y": 21,
+      "width": 335,
+      "height": 35,
+      "content": "🌙 Daily Report",
+      "styles": {
+        "fontSize": "30px",
+        "color": "#FFFFFF",
+        "backgroundColor": "transparent",
+        "padding": "0px",
+        "borderRadius": "0px",
+        "borderWidth": "0px",
+        "borderColor": "#000000",
+        "textAlign": "center",
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "id": 3,
+      "type": "data",
+      "x": 42,
+      "y": 72,
+      "width": 335,
+      "height": 25,
+      "content": "{날짜}",
+      "dataField": "날짜",
+      "styles": {
+        "fontSize": "18px",
+        "color": "#a0aec0",
+        "backgroundColor": "transparent",
+        "padding": "0px",
+        "borderRadius": "0px",
+        "borderWidth": "0px",
+        "borderColor": "#000000",
+        "textAlign": "center",
+        "fontWeight": "normal"
+      }
+    },
+    {
+      "id": 4,
+      "type": "box",
+      "x": 20,
+      "y": 120,
+      "width": 372,
+      "height": 128,
+      "content": "",
+      "styles": {
+        "fontSize": "16px",
+        "color": "#FFFFFF",
+        "backgroundColor": "#2d3748",
+        "padding": "20px",
+        "borderRadius": "15px",
+        "borderWidth": "1px",
+        "borderColor": "#4a5568",
+        "textAlign": "left",
+        "fontWeight": "normal"
+      }
+    },
+    {
+      "id": 5,
+      "type": "data",
+      "x": 28,
+      "y": 124,
+      "width": 200,
+      "height": 50,
+      "content": "{학생이름}",
+      "dataField": "학생이름",
+      "styles": {
+        "fontSize": "40px",
+        "color": "#63b3ed",
+        "backgroundColor": "transparent",
+        "padding": "0px",
+        "borderRadius": "0px",
+        "borderWidth": "0px",
+        "borderColor": "#000000",
+        "textAlign": "center",
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "id": 6,
+      "type": "box",
+      "x": 24,
+      "y": 262,
+      "width": 368,
+      "height": 148,
+      "content": "",
+      "styles": {
+        "fontSize": "16px",
+        "color": "#FFFFFF",
+        "backgroundColor": "#2d3748",
+        "padding": "20px",
+        "borderRadius": "15px",
+        "borderWidth": "1px",
+        "borderColor": "#4a5568",
+        "textAlign": "center",
+        "fontWeight": "normal"
+      }
+    },
+    {
+      "id": 7,
+      "type": "text",
+      "x": 192,
+      "y": 137,
+      "width": 200,
+      "height": 25,
+      "content": "📝 일일 테스트",
+      "styles": {
+        "fontSize": "20px",
+        "color": "#a0aec0",
+        "backgroundColor": "transparent",
+        "padding": "0px",
+        "borderRadius": "0px",
+        "borderWidth": "0px",
+        "borderColor": "#000000",
+        "textAlign": "center",
+        "fontWeight": "normal"
+      }
+    },
+    {
+      "id": 8,
+      "type": "data",
+      "x": 208,
+      "y": 175,
+      "width": 180,
+      "height": 50,
+      "content": "{시험점수}",
+      "dataField": "시험점수",
+      "styles": {
+        "fontSize": "35px",
+        "color": "#fc8181",
+        "backgroundColor": "transparent",
+        "padding": "0px",
+        "borderRadius": "0px",
+        "borderWidth": "0px",
+        "borderColor": "#000000",
+        "textAlign": "center",
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "id": 12,
+      "type": "box",
+      "x": 22,
+      "y": 609,
+      "width": 370,
+      "height": 285,
+      "content": "",
+      "styles": {
+        "fontSize": "16px",
+        "color": "#FFFFFF",
+        "backgroundColor": "#2d3748",
+        "padding": "15px",
+        "borderRadius": "15px",
+        "borderWidth": "1px",
+        "borderColor": "#4a5568",
+        "textAlign": "left",
+        "fontWeight": "normal"
+      }
+    },
+    {
+      "id": 13,
+      "type": "text",
+      "x": 30,
+      "y": 612,
+      "width": 295,
+      "height": 25,
+      "content": "💬 선생님 코멘트",
+      "styles": {
+        "fontSize": "18px",
+        "color": "#90cdf4",
+        "backgroundColor": "transparent",
+        "padding": "0px",
+        "borderRadius": "0px",
+        "borderWidth": "0px",
+        "borderColor": "#000000",
+        "textAlign": "left",
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "id": 14,
+      "type": "data",
+      "x": 38,
+      "y": 643,
+      "width": 339,
+      "height": 233,
+      "content": "{선생님코멘트}",
+      "dataField": "선생님코멘트",
+      "styles": {
+        "fontSize": "16px",
+        "color": "#e2e8f0",
+        "backgroundColor": "transparent",
+        "padding": "0px",
+        "borderRadius": "0px",
+        "borderWidth": "0px",
+        "borderColor": "#000000",
+        "textAlign": "left",
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "id": 15,
+      "type": "data",
+      "x": 41,
+      "y": 181,
+      "width": 160,
+      "height": 40,
+      "content": "{출결}",
+      "styles": {
+        "fontSize": "22px",
+        "color": "#198754",
+        "backgroundColor": "transparent",
+        "padding": "10px",
+        "borderRadius": "8px",
+        "borderWidth": "0px",
+        "borderColor": "#cccccc",
+        "textAlign": "center",
+        "fontWeight": "bold"
+      },
+      "dataField": "출결"
+    },
+    {
+      "id": 16,
+      "type": "text",
+      "x": 27,
+      "y": 263,
+      "width": 200,
+      "height": 30,
+      "content": "📋 과제 완성도",
+      "styles": {
+        "fontSize": "18px",
+        "color": "#FFFFFF",
+        "backgroundColor": "transparent",
+        "padding": "5px",
+        "borderRadius": "0px",
+        "borderWidth": "0px",
+        "borderColor": "#000000",
+        "textAlign": "left",
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "id": 17,
+      "type": "data",
+      "x": 34,
+      "y": 304,
+      "width": 120,
+      "height": 50,
+      "content": "{과제1}",
+      "dataField": "과제1",
+      "styles": {
+        "fontSize": "32px",
+        "color": "#ffc107",
+        "backgroundColor": "transparent",
+        "padding": "5px",
+        "borderRadius": "0px",
+        "borderWidth": "0px",
+        "borderColor": "#000000",
+        "textAlign": "center",
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "id": 18,
+      "type": "data",
+      "x": 148,
+      "y": 304,
+      "width": 120,
+      "height": 50,
+      "content": "{과제2}",
+      "dataField": "과제2",
+      "styles": {
+        "fontSize": "30px",
+        "color": "#ffc107",
+        "backgroundColor": "transparent",
+        "padding": "5px",
+        "borderRadius": "0px",
+        "borderWidth": "0px",
+        "borderColor": "#000000",
+        "textAlign": "center",
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "id": 19,
+      "type": "data",
+      "x": 260,
+      "y": 303,
+      "width": 120,
+      "height": 50,
+      "content": "{과제3}",
+      "dataField": "과제3",
+      "styles": {
+        "fontSize": "30px",
+        "color": "#ffc107",
+        "backgroundColor": "transparent",
+        "padding": "5px",
+        "borderRadius": "0px",
+        "borderWidth": "0px",
+        "borderColor": "#000000",
+        "textAlign": "center",
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "id": 20,
+      "type": "text",
+      "x": 41,
+      "y": 363,
+      "width": 100,
+      "height": 30,
+      "content": "본교재",
+      "styles": {
+        "fontSize": "18px",
+        "color": "#FFFFFF",
+        "backgroundColor": "transparent",
+        "padding": "5px",
+        "borderRadius": "0px",
+        "borderWidth": "0px",
+        "borderColor": "#000000",
+        "textAlign": "center",
+        "fontWeight": "normal"
+      }
+    },
+    {
+      "id": 21,
+      "type": "text",
+      "x": 155,
+      "y": 363,
+      "width": 100,
+      "height": 30,
+      "content": "개별과제",
+      "styles": {
+        "fontSize": "18px",
+        "color": "#FFFFFF",
+        "backgroundColor": "transparent",
+        "padding": "5px",
+        "borderRadius": "0px",
+        "borderWidth": "0px",
+        "borderColor": "#000000",
+        "textAlign": "center",
+        "fontWeight": "normal"
+      }
+    },
+    {
+      "id": 22,
+      "type": "text",
+      "x": 270,
+      "y": 363,
+      "width": 100,
+      "height": 30,
+      "content": "오답노트",
+      "styles": {
+        "fontSize": "18px",
+        "color": "#FFFFFF",
+        "backgroundColor": "transparent",
+        "padding": "5px",
+        "borderRadius": "0px",
+        "borderWidth": "0px",
+        "borderColor": "#000000",
+        "textAlign": "center",
+        "fontWeight": "normal"
+      }
+    },
+    {
+      "id": 23,
+      "type": "box",
+      "x": 22,
+      "y": 427,
+      "width": 371,
+      "height": 163,
+      "content": "",
+      "styles": {
+        "fontSize": "16px",
+        "color": "#FFFFFF",
+        "backgroundColor": "#2d3748",
+        "padding": "15px",
+        "borderRadius": "15px",
+        "borderWidth": "1px",
+        "borderColor": "#4a5568",
+        "textAlign": "left",
+        "fontWeight": "normal"
+      }
+    },
+    {
+      "id": 24,
+      "type": "text",
+      "x": 33,
+      "y": 431,
+      "width": 295,
+      "height": 25,
+      "content": "📖 다음 숙제",
+      "styles": {
+        "fontSize": "18px",
+        "color": "#fbd38d",
+        "backgroundColor": "transparent",
+        "padding": "0px",
+        "borderRadius": "0px",
+        "borderWidth": "0px",
+        "borderColor": "#000000",
+        "textAlign": "left",
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "id": 25,
+      "type": "data",
+      "x": 42,
+      "y": 461,
+      "width": 334,
+      "height": 114,
+      "content": "{다음숙제}",
+      "dataField": "다음숙제",
+      "styles": {
+        "fontSize": "16px",
+        "color": "#e2e8f0",
+        "backgroundColor": "transparent",
+        "padding": "0px",
+        "borderRadius": "0px",
+        "borderWidth": "0px",
+        "borderColor": "#000000",
+        "textAlign": "left",
+        "fontWeight": "bold"
+      }
+    }
+  ]
+}

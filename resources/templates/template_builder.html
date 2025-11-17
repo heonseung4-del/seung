@@ -1,0 +1,3287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스마트폰 리포트 빌더</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #222;
+            overflow: hidden;
+        }
+
+        .app {
+            display: flex;
+            height: 100vh;
+        }
+
+        .templates-panel {
+            width: 280px;
+            background: #2b2b2b;
+            border-right: 1px solid #444;
+            overflow-y: auto;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .templates-panel h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .template-preset {
+            margin-bottom: 15px;
+            border: 2px solid #444;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .template-preset:hover {
+            border-color: #0d6efd;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+        }
+
+        .template-preview {
+            padding: 15px;
+            min-height: 180px;
+            position: relative;
+        }
+
+        .template-info {
+            padding: 12px;
+            background: #333;
+        }
+
+        .template-info h3 {
+            font-size: 14px;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .template-info p {
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .preset-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #0d6efd;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .canvas-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #1a1a1a;
+            overflow: auto;
+        }
+
+        .toolbar {
+            background: #2b2b2b;
+            border-bottom: 1px solid #444;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .toolbar h1 {
+            font-size: 20px;
+            color: #fff;
+        }
+
+        .toolbar-buttons button {
+            margin-left: 10px;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #0d6efd;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0b5ed7;
+        }
+
+        .btn-success {
+            background: #198754;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #157347;
+        }
+
+        .btn-info {
+            background: #0dcaf0;
+            color: #000;
+        }
+
+        .btn-info:hover {
+            background: #31d2f2;
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .btn-warning:hover {
+            background: #ffca2c;
+        }
+
+        .canvas-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px;
+            overflow: auto;
+        }
+
+        .canvas {
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            position: relative;
+            height: 800px;
+        }
+
+        .edit-panel {
+            width: 320px;
+            background: #2b2b2b;
+            border-left: 1px solid #444;
+            overflow-y: auto;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .edit-panel h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .edit-section {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #444;
+        }
+
+        .edit-section h3 {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .edit-row {
+            margin-bottom: 12px;
+        }
+
+        .edit-row label {
+            display: block;
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 5px;
+        }
+
+        .edit-row input,
+        .edit-row select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #444;
+            border-radius: 4px;
+            font-size: 13px;
+            background: #333;
+            color: #fff;
+        }
+
+        .color-option {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            margin: 4px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+
+        .color-option.selected {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.3);
+        }
+
+        .block {
+            position: absolute;
+            cursor: move;
+            border: 2px solid transparent;
+            transition: border-color 0.2s;
+            overflow: hidden;
+        }
+
+        .block:hover {
+            border-color: rgba(13, 110, 253, 0.5);
+        }
+
+        .block.selected {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.3);
+        }
+
+        .resize-handle {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 12px;
+            height: 12px;
+            background: #0d6efd;
+            cursor: nwse-resize;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #2b2b2b;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            color: #fff;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .modal-content textarea {
+            width: 100%;
+            height: 400px;
+            font-family: monospace;
+            font-size: 12px;
+            padding: 15px;
+            border: 1px solid #444;
+            border-radius: 6px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        .modal-buttons {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .color-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .field-info {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .field-info h4 {
+            color: #0d6efd;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .field-info ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .field-info li {
+            padding: 5px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .field-info li:last-child {
+            border-bottom: none;
+        }
+
+        .field-info code {
+            background: #333;
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #0dcaf0;
+        }
+
+        .field-badge {
+            display: inline-block;
+            background: #198754;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- 왼쪽: 템플릿 프리셋 -->
+        <div class="templates-panel">
+            <h2>📱 템플릿 프리셋</h2>
+            
+            <div class="template-preset" onclick="app.loadPreset1()">
+                <div class="template-preview">
+                    <span class="preset-badge">NEW</span>
+                    <div style="font-size: 12px; color: #aaa; line-height: 1.6;">
+                        
+                        ✓ 학생정보<br>
+                        ✓ 시험점수<br>
+                        ✓ 과제 평가<br>
+                        ✓ 숙제 & 코멘트
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3>📝 표준 리포트</h3>
+                    <p>실용적인 리포트</p>
+                </div>
+            </div>
+
+            <div class="template-preset" onclick="app.loadPreset2()">
+                <div class="template-preview">
+                    <span class="preset-badge">NEW</span>
+                    <div style="font-size: 12px; color: #aaa; line-height: 1.6;">
+                        
+                        
+                        ✓ 시험점수<br>
+                        ✓ 과제 평가<br>
+                        ✓ 상세 코멘트
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3>📊 상세 리포트</h3>
+                    <p>과제 중심 상세 버전</p>
+                </div>
+            </div>
+
+            <div class="template-preset" onclick="app.loadPreset3()">
+                <div class="template-preview" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <span class="preset-badge" style="background: #f093fb;">COOL</span>
+                    <div style="font-size: 12px; color: #fff; line-height: 1.6;">
+                        ✓ 그라데이션 배경<br>
+                        ✓ 모던한 디자인<br>
+                        ✓ 카드형 레이아웃<br>
+                        ✓ 깔끔한 정보 구성<br>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3>🎨 그라데이션 모던</h3>
+                    <p>세련된 그라데이션 스타일</p>
+                </div>
+            </div>
+
+            <div class="template-preset" onclick="app.loadPreset4()">
+                <div class="template-preview" style="background: #2d3748;">
+                    <span class="preset-badge" style="background: #fc8181;">HOT</span>
+                    <div style="font-size: 12px; color: #e2e8f0; line-height: 1.6;">
+                        ✓ 다크 테마<br>
+                        ✓ 고급스러운 느낌<br>
+                        ✓ 대비 강조<br>
+                        ✓ 가독성 우수<br>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3>🌙 다크 모드</h3>
+                    <p>세련된 다크 테마 디자인</p>
+                </div>
+            </div>
+
+            <div class="template-preset" onclick="app.loadPreset5()">
+                <div class="template-preview" style="background: linear-gradient(to bottom, #ffecd2 0%, #fcb69f 100%);">
+                    <span class="preset-badge" style="background: #ff6b6b;">CUTE</span>
+                    <div style="font-size: 12px; color: #5f4b32; line-height: 1.6;">
+                        ✓ 파스텔 컬러<br>
+                        ✓ 부드러운 느낌<br>
+                        ✓ 둥근 모서리<br>
+                        ✓ 친근한 디자인<br>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3>🍑 파스텔 스위트</h3>
+                    <p>따뜻하고 부드러운 느낌</p>
+                </div>
+            </div>
+
+            <div class="template-preset" onclick="app.loadPreset6()">
+                <div class="template-preview" style="background: #fff; border: 2px solid #e0e0e0;">
+                    <span class="preset-badge" style="background: #000;">MIN</span>
+                    <div style="font-size: 12px; color: #333; line-height: 1.6;">
+                        ✓ 미니멀 디자인<br>
+                        ✓ 깔끔한 여백<br>
+                        ✓ 심플한 레이아웃<br>
+                        ✓ 전문적 느낌<br>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3>⚪ 미니멀 화이트</h3>
+                    <p>깔끔하고 전문적인 스타일</p>
+                </div>
+            </div>
+
+            <div class="field-info">
+                <h4>📋 사용 가능한 데이터 필드</h4>
+                <ul>
+                    <li><code>{날짜}</code> - 수업 날짜</li>
+                    <li><code>{학생이름}</code> - 학생 이름</li>
+                    
+                    <li><code>{시험점수}</code> - 일일 테스트 점수</li>
+                    <li><code>{과제1}</code> - 과제 1 평가</li>
+                    <li><code>{과제2}</code> - 과제 2 평가</li>
+                    <li><code>{과제3}</code> - 과제 3 평가</li>
+                    
+                    <li><code>{다음숙제}</code> - 다음 숙제</li>
+                    <li><code>{선생님코멘트}</code> - 강사 코멘트</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 가운데: 캔버스 -->
+        <div class="canvas-container">
+            <div class="toolbar">
+                <h1>📱 스마트폰 리포트 빌더</h1>
+            <div style="display: flex; align-items: center; gap: 10px; margin-left: 30px;">
+                <span style="color: #aaa; font-size: 13px;">캔버스 크기:</span>
+                <input type="number" id="canvasWidth" value="375" min="200" max="1200" 
+                       style="width: 70px; padding: 6px; background: #333; color: #fff; border: 1px solid #444; border-radius: 4px;"
+                       onchange="app.updateCanvasSize()">
+                <span style="color: #666;">×</span>
+                <input type="number" id="canvasHeight" value="800" min="400" max="2000"
+                       style="width: 70px; padding: 6px; background: #333; color: #fff; border: 1px solid #444; border-radius: 4px;"
+                       onchange="app.updateCanvasSize()">
+                <select id="canvasSizePreset" onchange="app.applySizePreset()" 
+                        style="padding: 6px 10px; background: #333; color: #fff; border: 1px solid #444; border-radius: 4px; font-size: 13px;">
+                    <option value="">프리셋 선택</option>
+                    <option value="375,667">iPhone SE (375×667)</option>
+                    <option value="390,844">iPhone 14 (390×844)</option>
+                    <option value="393,851">iPhone 14 Pro (393×851)</option>
+                    <option value="414,896">iPhone 14 Plus (414×896)</option>
+                    <option value="360,800">Android 중형 (360×800)</option>
+                    <option value="412,915">Android 대형 (412×915)</option>
+                    <option value="768,1024">iPad (768×1024)</option>
+                    <option value="375,800">커스텀 세로 (375×800)</option>
+                    <option value="800,375">가로 모드 (800×375)</option>
+                </select>
+            </div>
+
+                <div class="toolbar-buttons">
+                    <button class="btn-primary" onclick="app.addTextBlock()">📝 텍스트 추가</button>
+                    <button class="btn-primary" onclick="app.addDataBlock()">📊 데이터 필드 추가</button>
+                    <button class="btn-info" onclick="app.addBoxBlock()">▢ 박스 추가</button>
+                    <button class="btn-warning" onclick="app.copySelectedBlock()">📋 블록 복사</button>
+                    <button class="btn-info" onclick="document.getElementById('importFile').click()">📂 템플릿 불러오기</button>
+                    <button class="btn-warning" onclick="app.generateHTML()">📄 HTML 생성</button>
+                    <button class="btn-success" onclick="app.exportTemplate()">💾 템플릿 저장</button>
+                    <input type="file" id="importFile" accept=".json" style="display: none;" onchange="app.importTemplate(event)">
+                </div>
+            </div>
+
+            <div class="canvas-wrapper">
+                <div class="canvas" id="canvas"></div>
+            </div>
+        </div>
+
+        <!-- 오른쪽: 속성 편집 -->
+        <div class="edit-panel" id="editPanel">
+            <h2⚙️ 속성 편집</h2>
+            <p style="color: #666;">블록을 선택하세요</p>
+        </div>
+    </div>
+
+    <!-- HTML 생성 모달 -->
+    <div class="modal" id="htmlModal">
+        <div class="modal-content">
+            <h2>📄 생성된 HTML</h2>
+            <textarea id="htmlOutput" readonly></textarea>
+            <div class="modal-buttons">
+                <button class="btn-primary" onclick="app.copyHTML()">📋 복사</button>
+                <button class="btn-info" onclick="app.closeModal()">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const app = {
+            canvas: null,
+            blocks: [],
+            selectedBlock: null,
+            nextId: 1,
+            isDragging: false,
+            isResizing: false,
+            dragStart: { x: 0, y: 0 },
+            blockStart: { x: 0, y: 0 },
+
+            init() {
+                this.canvas = document.getElementById('canvas');
+                this.canvas.style.width = '375px';
+                this.canvas.style.height = '812px';
+
+                this.canvas.addEventListener('mousedown', (e) => this.handleCanvasMouseDown(e));
+                document.addEventListener('mousemove', (e) => this.handleMouseMove(e));
+                document.addEventListener('mouseup', () => this.handleMouseUp());
+                document.addEventListener('keydown', (e) => this.handleKeyDown(e));
+
+                this.loadPreset1();
+                
+                // 초기 캔버스 크기 설정
+                const canvas = document.getElementById('canvas');
+                canvas.style.width = this.canvasWidth + 'px';
+                canvas.style.height = this.canvasHeight + 'px';
+            },
+
+            handleCanvasMouseDown(e) {
+                if (e.target.classList.contains('resize-handle')) {
+                    this.isResizing = true;
+                    this.dragStart = { x: e.clientX, y: e.clientY };
+                    this.blockStart = {
+                        width: this.selectedBlock.width,
+                        height: this.selectedBlock.height
+                    };
+                    return;
+                }
+
+                const blockEl = e.target.closest('.block');
+                if (blockEl) {
+                    const blockId = parseInt(blockEl.dataset.id);
+                    const block = this.blocks.find(b => b.id === blockId);
+                    if (block) {
+                        this.selectBlock(block);
+                        this.isDragging = true;
+                        this.dragStart = { x: e.clientX, y: e.clientY };
+                        this.blockStart = { x: block.x, y: block.y };
+                    }
+                } else {
+                    this.selectBlock(null);
+                }
+            },
+
+            handleMouseMove(e) {
+                if (this.isDragging && this.selectedBlock) {
+                    const dx = e.clientX - this.dragStart.x;
+                    const dy = e.clientY - this.dragStart.y;
+                    this.selectedBlock.x = Math.max(0, this.blockStart.x + dx);
+                    this.selectedBlock.y = Math.max(0, this.blockStart.y + dy);
+                    this.render();
+                } else if (this.isResizing && this.selectedBlock) {
+                    const dx = e.clientX - this.dragStart.x;
+                    const dy = e.clientY - this.dragStart.y;
+                    this.selectedBlock.width = Math.max(50, this.blockStart.width + dx);
+                    this.selectedBlock.height = Math.max(20, this.blockStart.height + dy);
+                    this.render();
+                }
+            },
+
+            handleMouseUp() {
+                this.isDragging = false;
+                this.isResizing = false;
+            },
+
+            handleKeyDown(e) {
+                if (e.key === 'Delete' && this.selectedBlock) {
+                    this.deleteBlock(this.selectedBlock.id);
+                }
+            },
+
+            selectBlock(block) {
+                this.selectedBlock = block;
+                this.render();
+                this.renderProperties();
+            },
+
+            addTextBlock() {
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 50,
+                    y: 50,
+                    width: 200,
+                    height: 30,
+                    content: '텍스트',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#000000',
+                        backgroundColor: 'transparent',
+                        padding: '5px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+                this.render();
+            },
+
+            addDataBlock() {
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 50,
+                    y: 100,
+                    width: 200,
+                    height: 30,
+                    content: '{데이터}',
+                    dataField: '학생이름',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#000000',
+                        backgroundColor: 'transparent',
+                        padding: '5px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+                this.render();
+            },
+
+            addBoxBlock() {
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 50,
+                    y: 150,
+                    width: 200,
+                    height: 100,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#000000',
+                        backgroundColor: '#f0f0f0',
+                        padding: '10px',
+                        borderRadius: '8px',
+                        borderWidth: '1px',
+                        borderColor: '#cccccc',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+                this.render();
+            },
+
+            deleteBlock(id) {
+                this.blocks = this.blocks.filter(b => b.id !== id);
+                this.selectedBlock = null;
+                this.render();
+                this.renderProperties();
+            },
+
+            render() {
+                this.canvas.innerHTML = '';
+                this.blocks.forEach(block => {
+                    const el = document.createElement('div');
+                    el.className = 'block';
+                    el.dataset.id = block.id;
+                    
+                    el.style.left = block.x + 'px';
+                    el.style.top = block.y + 'px';
+                    el.style.width = block.width + 'px';
+                    el.style.height = block.height + 'px';
+
+                    for (const [key, value] of Object.entries(block.styles)) {
+                        el.style[key] = value;
+                    }
+
+                    if (block.styles.borderWidth !== '0px') {
+                        el.style.borderStyle = 'solid';
+                    }
+
+                    el.textContent = block.content;
+
+                    if (this.selectedBlock && this.selectedBlock.id === block.id) {
+                        el.classList.add('selected');
+                        const handle = document.createElement('div');
+                        handle.className = 'resize-handle';
+                        el.appendChild(handle);
+                    }
+
+                    this.canvas.appendChild(el);
+                });
+            },
+
+            renderProperties() {
+                const panel = document.getElementById('editPanel');
+                
+                if (!this.selectedBlock) {
+                    panel.innerHTML = '<h2>⚙️ 속성 편집</h2><p style="color: #666;">블록을 선택하세요</p>';
+                    return;
+                }
+
+                const block = this.selectedBlock;
+                let html = '<h2>⚙️ 속성 편집</h2>';
+
+                // 타입별 속성
+                html += '<div class="edit-section">';
+                html += '<h3>블록 타입</h3>';
+                html += `<div class="edit-row">
+                    <label>타입</label>
+                    <select onchange="app.changeBlockType(this.value)">
+                        <option value="text" ${block.type === 'text' ? 'selected' : ''}>텍스트</option>
+                        <option value="data" ${block.type === 'data' ? 'selected' : ''}>데이터 필드</option>
+                        <option value="box" ${block.type === 'box' ? 'selected' : ''}>박스</option>
+                    </select>
+                </div>`;
+                html += '</div>';
+
+                // 내용
+                if (block.type === 'text' || block.type === 'box') {
+                    html += '<div class="edit-section">';
+                    html += '<h3>내용</h3>';
+                    html += `<div class="edit-row">
+                        <label>텍스트</label>
+                        <input type="text" value="${block.content}" onchange="app.updateBlockContent(this.value)">
+                    </div>`;
+                    html += '</div>';
+                } else if (block.type === 'data') {
+                    html += '<div class="edit-section">';
+                    html += '<h3>데이터 필드</h3>';
+                    html += `<div class="edit-row">
+                        <label>필드 선택</label>
+                        <select onchange="app.updateDataField(this.value)">
+                            <option value="날짜" ${block.dataField === '날짜' ? 'selected' : ''}>날짜</option>
+                            <option value="학생이름" ${block.dataField === '학생이름' ? 'selected' : ''}>학생이름</option>
+                            <option value="출결" ${block.dataField === '출결' ? 'selected' : ''}>출결</option>
+                            
+                            <option value="시험점수" ${block.dataField === '시험점수' ? 'selected' : ''}>시험점수</option>
+                            <option value="과제1" ${block.dataField === '과제1' ? 'selected' : ''}>과제1</option>
+                            <option value="과제2" ${block.dataField === '과제2' ? 'selected' : ''}>과제2</option>
+                            <option value="과제3" ${block.dataField === '과제3' ? 'selected' : ''}>과제3</option>
+                            
+                            <option value="다음숙제" ${block.dataField === '다음숙제' ? 'selected' : ''}>다음숙제</option>
+                            <option value="선생님코멘트" ${block.dataField === '선생님코멘트' ? 'selected' : ''}>선생님코멘트</option>
+                        </select>
+                    </div>`;
+                    html += '</div>';
+                }
+
+                // 위치 및 크기
+                html += '<div class="edit-section">';
+                html += '<h3>위치 및 크기</h3>';
+                html += `<div class="edit-row">
+                    <label>X</label>
+                    <input type="number" value="${block.x}" onchange="app.updateBlockX(this.value)">
+                </div>`;
+                html += `<div class="edit-row">
+                    <label>Y</label>
+                    <input type="number" value="${block.y}" onchange="app.updateBlockY(this.value)">
+                </div>`;
+                html += `<div class="edit-row">
+                    <label>너비</label>
+                    <input type="number" value="${block.width}" onchange="app.updateBlockWidth(this.value)">
+                </div>`;
+                html += `<div class="edit-row">
+                    <label>높이</label>
+                    <input type="number" value="${block.height}" onchange="app.updateBlockHeight(this.value)">
+                </div>`;
+                html += '</div>';
+
+                // 스타일
+                html += '<div class="edit-section">';
+                html += '<h3>스타일</h3>';
+                html += `<div class="edit-row">
+                    <label>글꼴 크기</label>
+                    <input type="text" value="${block.styles.fontSize}" onchange="app.updateStyle('fontSize', this.value)">
+                </div>`;
+                html += `<div class="edit-row">
+                    <label>글꼴 두께</label>
+                    <select onchange="app.updateStyle('fontWeight', this.value)">
+                        <option value="normal" ${block.styles.fontWeight === 'normal' ? 'selected' : ''}>보통</option>
+                        <option value="bold" ${block.styles.fontWeight === 'bold' ? 'selected' : ''}>굵게</option>
+                    </select>
+                </div>`;
+                html += `<div class="edit-row">
+                    <label>정렬</label>
+                    <select onchange="app.updateStyle('textAlign', this.value)">
+                        <option value="left" ${block.styles.textAlign === 'left' ? 'selected' : ''}>왼쪽</option>
+                        <option value="center" ${block.styles.textAlign === 'center' ? 'selected' : ''}>가운데</option>
+                        <option value="right" ${block.styles.textAlign === 'right' ? 'selected' : ''}>오른쪽</option>
+                    </select>
+                </div>`;
+                html += `<div class="edit-row">
+                    <label>패딩</label>
+                    <input type="text" value="${block.styles.padding}" onchange="app.updateStyle('padding', this.value)">
+                </div>`;
+                html += `<div class="edit-row">
+                    <label>둥근 모서리</label>
+                    <input type="text" value="${block.styles.borderRadius}" onchange="app.updateStyle('borderRadius', this.value)">
+                </div>`;
+                html += `<div class="edit-row">
+                    <label>테두리 두께</label>
+                    <input type="text" value="${block.styles.borderWidth}" onchange="app.updateStyle('borderWidth', this.value)">
+                </div>`;
+                html += '</div>';
+
+                // 색상 팔레트
+                html += '<div class="edit-section">';
+                html += '<h3>텍스트 색상</h3>';
+                html += '<div class="color-palette" id="textColorPalette"></div>';
+                html += '</div>';
+
+                html += '<div class="edit-section">';
+                html += '<h3>배경 색상</h3>';
+                html += '<div class="color-palette" id="bgColorPalette"></div>';
+                html += '</div>';
+
+                // 삭제 버튼
+                html += '<div class="edit-section">';
+                html += `<button class="btn-warning" style="width: 100%;" onclick="app.deleteBlock(${block.id})">🗑️ 블록 삭제</button>`;
+                html += '</div>';
+
+                panel.innerHTML = html;
+
+                // 색상 팔레트 렌더링
+                this.renderColorPalettes();
+            },
+
+            renderColorPalettes() {
+                const textColors = ['#000000', '#FFFFFF', '#212529', '#6c757d', '#0d6efd', '#dc3545', '#ffc107', '#198754'];
+                const bgColors = ['transparent', '#FFFFFF', '#f8f9fa', '#e9ecef', '#d4edda', '#fff3cd', '#f8d7da', '#cfe2ff'];
+
+                const textPalette = document.getElementById('textColorPalette');
+                const bgPalette = document.getElementById('bgColorPalette');
+
+                if (textPalette) {
+                    textPalette.innerHTML = '';
+                    textColors.forEach(color => {
+                        const el = document.createElement('div');
+                        el.className = 'color-option';
+                        el.style.backgroundColor = color;
+                        if (color === '#FFFFFF' || color === 'transparent') {
+                            el.style.border = '2px solid #666';
+                        }
+                        if (this.selectedBlock.styles.color === color) {
+                            el.classList.add('selected');
+                        }
+                        el.onclick = () => this.updateStyle('color', color);
+                        textPalette.appendChild(el);
+                    });
+                }
+
+                if (bgPalette) {
+                    bgPalette.innerHTML = '';
+                    bgColors.forEach(color => {
+                        const el = document.createElement('div');
+                        el.className = 'color-option';
+                        el.style.backgroundColor = color;
+                        if (color === '#FFFFFF' || color === 'transparent') {
+                            el.style.border = '2px solid #666';
+                        }
+                        if (this.selectedBlock.styles.backgroundColor === color) {
+                            el.classList.add('selected');
+                        }
+                        el.onclick = () => this.updateStyle('backgroundColor', color);
+                        bgPalette.appendChild(el);
+                    });
+                }
+            },
+
+            updateColorSelection() {
+                this.renderColorPalettes();
+            },
+
+            changeBlockType(type) {
+                if (this.selectedBlock) {
+                    this.selectedBlock.type = type;
+                    if (type === 'data') {
+                        this.selectedBlock.dataField = '학생이름';
+                        this.selectedBlock.content = '{학생이름}';
+                    }
+                    this.render();
+                    this.renderProperties();
+                }
+            },
+
+            updateBlockContent(value) {
+                if (this.selectedBlock) {
+                    this.selectedBlock.content = value;
+                    this.render();
+                }
+            },
+
+            updateDataField(field) {
+                if (this.selectedBlock) {
+                    this.selectedBlock.dataField = field;
+                    this.selectedBlock.content = `{${field}}`;
+                    this.render();
+                }
+            },
+
+            updateBlockX(value) {
+                if (this.selectedBlock) {
+                    this.selectedBlock.x = parseInt(value) || 0;
+                    this.render();
+                }
+            },
+
+            updateBlockY(value) {
+                if (this.selectedBlock) {
+                    this.selectedBlock.y = parseInt(value) || 0;
+                    this.render();
+                }
+            },
+
+            updateBlockWidth(value) {
+                if (this.selectedBlock) {
+                    this.selectedBlock.width = parseInt(value) || 50;
+                    this.render();
+                }
+            },
+
+            updateBlockHeight(value) {
+                if (this.selectedBlock) {
+                    this.selectedBlock.height = parseInt(value) || 20;
+                    this.render();
+                }
+            },
+
+            updateStyle(key, value) {
+                if (this.selectedBlock) {
+                    this.selectedBlock.styles[key] = value;
+                    this.render();
+                    this.updateColorSelection();
+                }
+            },
+
+            loadPreset1() {
+                                this.blocks = [];
+                this.nextId = 1;
+                this.selectedBlock = null;
+
+                // 헤더
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 0,
+                    y: 0,
+                    width: 375,
+                    height: 80,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#FFFFFF',
+                        backgroundColor: '#0d6efd',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 20,
+                    y: 15,
+                    width: 335,
+                    height: 25,
+                    content: '📚 일일 학습 리포트',
+                    styles: {
+                        fontSize: '22px',
+                        color: '#FFFFFF',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 20,
+                    y: 50,
+                    width: 335,
+                    height: 20,
+                    content: '{날짜}',
+                    dataField: '날짜',
+                    styles: {
+                        fontSize: '14px',
+                        color: '#FFFFFF',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                // 학생 정보 박스
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 20,
+                    y: 100,
+                    width: 335,
+                    height: 80,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#000000',
+                        backgroundColor: '#f8f9fa',
+                        padding: '15px',
+                        borderRadius: '12px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                // 학생 이름
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 35,
+                    y: 110,
+                    width: 80,
+                    height: 20,
+                    content: '학생',
+                    styles: {
+                        fontSize: '13px',
+                        color: '#6c757d',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 35,
+                    y: 133,
+                    width: 150,
+                    height: 30,
+                    content: '{학생이름}',
+                    dataField: '학생이름',
+                    styles: {
+                        fontSize: '20px',
+                        color: '#212529',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                                
+
+                
+
+                // 시험 점수
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 20,
+                    y: 200,
+                    width: 335,
+                    height: 30,
+                    content: '📝 일일 테스트',
+                    styles: {
+                        fontSize: '18px',
+                        color: '#212529',
+                        backgroundColor: 'transparent',
+                        padding: '5px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 20,
+                    y: 240,
+                    width: 335,
+                    height: 50,
+                    content: '{시험점수}',
+                    dataField: '시험점수',
+                    styles: {
+                        fontSize: '32px',
+                        color: '#0d6efd',
+                        backgroundColor: '#e7f3ff',
+                        padding: '10px',
+                        borderRadius: '10px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                // 과제 평가
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 20,
+                    y: 310,
+                    width: 335,
+                    height: 30,
+                    content: '✅ 과제 평가',
+                    styles: {
+                        fontSize: '18px',
+                        color: '#212529',
+                        backgroundColor: 'transparent',
+                        padding: '5px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                // 과제 1-3 박스
+                const assignments = [
+                    { label: '과제 1', field: '과제1', y: 350 },
+                    { label: '과제 2', field: '과제2', y: 420 },
+                    { label: '과제 3', field: '과제3', y: 490 }
+                ];
+
+                assignments.forEach(asn => {
+                    this.blocks.push({
+                        id: this.nextId++,
+                        type: 'box',
+                        x: 20,
+                        y: asn.y,
+                        width: 335,
+                        height: 60,
+                        content: '',
+                        styles: {
+                            fontSize: '16px',
+                            color: '#000000',
+                            backgroundColor: '#f8f9fa',
+                            padding: '12px',
+                            borderRadius: '10px',
+                            borderWidth: '0px',
+                            borderColor: '#000000',
+                            textAlign: 'left',
+                            fontWeight: 'normal'
+                        }
+                    });
+
+                    this.blocks.push({
+                        id: this.nextId++,
+                        type: 'text',
+                        x: 35,
+                        y: asn.y + 12,
+                        width: 80,
+                        height: 20,
+                        content: asn.label,
+                        styles: {
+                            fontSize: '13px',
+                            color: '#6c757d',
+                            backgroundColor: 'transparent',
+                            padding: '0px',
+                            borderRadius: '0px',
+                            borderWidth: '0px',
+                            borderColor: '#000000',
+                            textAlign: 'left',
+                            fontWeight: 'normal'
+                        }
+                    });
+
+                    this.blocks.push({
+                        id: this.nextId++,
+                        type: 'data',
+                        x: 35,
+                        y: asn.y + 32,
+                        width: 305,
+                        height: 22,
+                        content: `{${asn.field}}`,
+                        dataField: asn.field,
+                        styles: {
+                            fontSize: '18px',
+                            color: '#212529',
+                            backgroundColor: 'transparent',
+                            padding: '0px',
+                            borderRadius: '0px',
+                            borderWidth: '0px',
+                            borderColor: '#000000',
+                            textAlign: 'left',
+                            fontWeight: 'bold'
+                        }
+                    });
+                });
+
+                // 다음 숙제
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 20,
+                    y: 570,
+                    width: 335,
+                    height: 30,
+                    content: '📖 다음 숙제',
+                    styles: {
+                        fontSize: '18px',
+                        color: '#212529',
+                        backgroundColor: 'transparent',
+                        padding: '5px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 20,
+                    y: 610,
+                    width: 335,
+                    height: 80,
+                    content: '{다음숙제}',
+                    dataField: '다음숙제',
+                    styles: {
+                        fontSize: '14px',
+                        color: '#212529',
+                        backgroundColor: '#f8f9fa',
+                        padding: '15px',
+                        borderRadius: '10px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                // 선생님 코멘트
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 20,
+                    y: 710,
+                    width: 335,
+                    height: 30,
+                    content: '💬 선생님 코멘트',
+                    styles: {
+                        fontSize: '18px',
+                        color: '#212529',
+                        backgroundColor: 'transparent',
+                        padding: '5px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 20,
+                    y: 750,
+                    width: 335,
+                    height: 100,
+                    content: '{선생님코멘트}',
+                    dataField: '선생님코멘트',
+                    styles: {
+                        fontSize: '14px',
+                        color: '#212529',
+                        backgroundColor: '#fff3cd',
+                        padding: '15px',
+                        borderRadius: '10px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.updateColorSelection();
+                this.render();
+                this.renderProperties();
+            },
+
+            loadPreset2() {
+                                this.blocks = [];
+                this.nextId = 1;
+                this.selectedBlock = null;
+
+                // 헤더
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 0,
+                    y: 0,
+                    width: 375,
+                    height: 80,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#FFFFFF',
+                        backgroundColor: '#198754',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 20,
+                    y: 15,
+                    width: 335,
+                    height: 25,
+                    content: '📊 상세 학습 리포트',
+                    styles: {
+                        fontSize: '22px',
+                        color: '#FFFFFF',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 20,
+                    y: 50,
+                    width: 335,
+                    height: 20,
+                    content: '{날짜}',
+                    dataField: '날짜',
+                    styles: {
+                        fontSize: '14px',
+                        color: '#FFFFFF',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 20,
+                    y: 100,
+                    width: 170,
+                    height: 90,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#000000',
+                        backgroundColor: '#f8f9fa',
+                        padding: '15px',
+                        borderRadius: '12px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 35,
+                    y: 110,
+                    width: 100,
+                    height: 18,
+                    content: '👤 학생',
+                    styles: {
+                        fontSize: '12px',
+                        color: '#6c757d',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 35,
+                    y: 130,
+                    width: 140,
+                    height: 30,
+                    content: '{학생이름}',
+                    dataField: '학생이름',
+                    styles: {
+                        fontSize: '18px',
+                        color: '#212529',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                                
+
+                
+
+                                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 200,
+                    y: 100,
+                    width: 155,
+                    height: 90,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#000000',
+                        backgroundColor: '#d4edda',
+                        padding: '15px',
+                        borderRadius: '12px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 215,
+                    y: 110,
+                    width: 125,
+                    height: 18,
+                    content: '😊 학습 태도',
+                    styles: {
+                        fontSize: '12px',
+                        color: '#155724',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                
+
+                // 시험 점수
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 20,
+                    y: 210,
+                    width: 335,
+                    height: 30,
+                    content: '📝 일일 테스트',
+                    styles: {
+                        fontSize: '18px',
+                        color: '#212529',
+                        backgroundColor: 'transparent',
+                        padding: '5px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 20,
+                    y: 250,
+                    width: 335,
+                    height: 50,
+                    content: '{시험점수}',
+                    dataField: '시험점수',
+                    styles: {
+                        fontSize: '32px',
+                        color: '#0d6efd',
+                        backgroundColor: '#e7f3ff',
+                        padding: '10px',
+                        borderRadius: '10px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                // 과제 평가
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 20,
+                    y: 320,
+                    width: 335,
+                    height: 30,
+                    content: '✅ 과제 평가',
+                    styles: {
+                        fontSize: '18px',
+                        color: '#212529',
+                        backgroundColor: 'transparent',
+                        padding: '5px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                const assignments = [
+                    { label: '과제 1', field: '과제1', y: 360 },
+                    { label: '과제 2', field: '과제2', y: 430 },
+                    { label: '과제 3', field: '과제3', y: 500 }
+                ];
+
+                assignments.forEach(asn => {
+                    this.blocks.push({
+                        id: this.nextId++,
+                        type: 'box',
+                        x: 20,
+                        y: asn.y,
+                        width: 335,
+                        height: 60,
+                        content: '',
+                        styles: {
+                            fontSize: '16px',
+                            color: '#000000',
+                            backgroundColor: '#f8f9fa',
+                            padding: '12px',
+                            borderRadius: '10px',
+                            borderWidth: '0px',
+                            borderColor: '#000000',
+                            textAlign: 'left',
+                            fontWeight: 'normal'
+                        }
+                    });
+
+                    this.blocks.push({
+                        id: this.nextId++,
+                        type: 'text',
+                        x: 35,
+                        y: asn.y + 12,
+                        width: 80,
+                        height: 20,
+                        content: asn.label,
+                        styles: {
+                            fontSize: '13px',
+                            color: '#6c757d',
+                            backgroundColor: 'transparent',
+                            padding: '0px',
+                            borderRadius: '0px',
+                            borderWidth: '0px',
+                            borderColor: '#000000',
+                            textAlign: 'left',
+                            fontWeight: 'normal'
+                        }
+                    });
+
+                    this.blocks.push({
+                        id: this.nextId++,
+                        type: 'data',
+                        x: 35,
+                        y: asn.y + 32,
+                        width: 305,
+                        height: 22,
+                        content: `{${asn.field}}`,
+                        dataField: asn.field,
+                        styles: {
+                            fontSize: '18px',
+                            color: '#212529',
+                            backgroundColor: 'transparent',
+                            padding: '0px',
+                            borderRadius: '0px',
+                            borderWidth: '0px',
+                            borderColor: '#000000',
+                            textAlign: 'left',
+                            fontWeight: 'bold'
+                        }
+                    });
+                });
+
+                // 다음 숙제
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 20,
+                    y: 580,
+                    width: 335,
+                    height: 30,
+                    content: '📖 다음 숙제',
+                    styles: {
+                        fontSize: '18px',
+                        color: '#212529',
+                        backgroundColor: 'transparent',
+                        padding: '5px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 20,
+                    y: 620,
+                    width: 335,
+                    height: 80,
+                    content: '{다음숙제}',
+                    dataField: '다음숙제',
+                    styles: {
+                        fontSize: '14px',
+                        color: '#212529',
+                        backgroundColor: '#f8f9fa',
+                        padding: '15px',
+                        borderRadius: '10px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                // 선생님 코멘트
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 20,
+                    y: 720,
+                    width: 335,
+                    height: 30,
+                    content: '💬 선생님 코멘트',
+                    styles: {
+                        fontSize: '18px',
+                        color: '#212529',
+                        backgroundColor: 'transparent',
+                        padding: '5px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 20,
+                    y: 760,
+                    width: 335,
+                    height: 100,
+                    content: '{선생님코멘트}',
+                    dataField: '선생님코멘트',
+                    styles: {
+                        fontSize: '14px',
+                        color: '#212529',
+                        backgroundColor: '#fff3cd',
+                        padding: '15px',
+                        borderRadius: '10px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.updateColorSelection();
+                this.render();
+                this.renderProperties();
+            },
+
+            loadPreset3() {
+                // 그라데이션 모던 스타일
+                this.blocks = [];
+                this.nextId = 1;
+                this.selectedBlock = null;
+
+                // 그라데이션 헤더
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 0,
+                    y: 0,
+                    width: 375,
+                    height: 100,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#FFFFFF',
+                        backgroundColor: '#667eea',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 20,
+                    y: 25,
+                    width: 335,
+                    height: 30,
+                    content: '✨ Daily Report',
+                    styles: {
+                        fontSize: '26px',
+                        color: '#FFFFFF',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 20,
+                    y: 65,
+                    width: 335,
+                    height: 25,
+                    content: '{날짜}',
+                    dataField: '날짜',
+                    styles: {
+                        fontSize: '14px',
+                        color: '#e0e7ff',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                // 학생 카드
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 20,
+                    y: 120,
+                    width: 335,
+                    height: 100,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#000000',
+                        backgroundColor: '#FFFFFF',
+                        padding: '20px',
+                        borderRadius: '20px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 40,
+                    y: 135,
+                    width: 200,
+                    height: 35,
+                    content: '{학생이름}',
+                    dataField: '학생이름',
+                    styles: {
+                        fontSize: '24px',
+                        color: '#667eea',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                
+
+                
+
+                
+
+                
+
+                // 시험 카드
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 20,
+                    y: 240,
+                    width: 335,
+                    height: 80,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#000000',
+                        backgroundColor: '#FFFFFF',
+                        padding: '20px',
+                        borderRadius: '20px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 40,
+                    y: 252,
+                    width: 295,
+                    height: 20,
+                    content: '📝 일일 테스트',
+                    styles: {
+                        fontSize: '14px',
+                        color: '#6b7280',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 40,
+                    y: 275,
+                    width: 295,
+                    height: 35,
+                    content: '{시험점수}',
+                    dataField: '시험점수',
+                    styles: {
+                        fontSize: '32px',
+                        color: '#667eea',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                // 과제 카드들
+                const assignments = [
+                    { label: '과제 1', field: '과제1', y: 340 },
+                    { label: '과제 2', field: '과제2', y: 405 },
+                    { label: '과제 3', field: '과제3', y: 470 }
+                ];
+
+                assignments.forEach(asn => {
+                    this.blocks.push({
+                        id: this.nextId++,
+                        type: 'box',
+                        x: 20,
+                        y: asn.y,
+                        width: 335,
+                        height: 55,
+                        content: '',
+                        styles: {
+                            fontSize: '16px',
+                            color: '#000000',
+                            backgroundColor: '#FFFFFF',
+                            padding: '15px',
+                            borderRadius: '15px',
+                            borderWidth: '0px',
+                            borderColor: '#000000',
+                            textAlign: 'left',
+                            fontWeight: 'normal'
+                        }
+                    });
+
+                    this.blocks.push({
+                        id: this.nextId++,
+                        type: 'text',
+                        x: 40,
+                        y: asn.y + 10,
+                        width: 80,
+                        height: 18,
+                        content: asn.label,
+                        styles: {
+                            fontSize: '12px',
+                            color: '#9ca3af',
+                            backgroundColor: 'transparent',
+                            padding: '0px',
+                            borderRadius: '0px',
+                            borderWidth: '0px',
+                            borderColor: '#000000',
+                            textAlign: 'left',
+                            fontWeight: 'normal'
+                        }
+                    });
+
+                    this.blocks.push({
+                        id: this.nextId++,
+                        type: 'data',
+                        x: 40,
+                        y: asn.y + 28,
+                        width: 295,
+                        height: 22,
+                        content: `{${asn.field}}`,
+                        dataField: asn.field,
+                        styles: {
+                            fontSize: '17px',
+                            color: '#1f2937',
+                            backgroundColor: 'transparent',
+                            padding: '0px',
+                            borderRadius: '0px',
+                            borderWidth: '0px',
+                            borderColor: '#000000',
+                            textAlign: 'left',
+                            fontWeight: 'bold'
+                        }
+                    });
+                });
+
+                // 숙제
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 20,
+                    y: 545,
+                    width: 335,
+                    height: 90,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#000000',
+                        backgroundColor: '#fef3c7',
+                        padding: '15px',
+                        borderRadius: '15px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 40,
+                    y: 555,
+                    width: 295,
+                    height: 20,
+                    content: '📖 다음 숙제',
+                    styles: {
+                        fontSize: '14px',
+                        color: '#92400e',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 40,
+                    y: 580,
+                    width: 295,
+                    height: 45,
+                    content: '{다음숙제}',
+                    dataField: '다음숙제',
+                    styles: {
+                        fontSize: '13px',
+                        color: '#78350f',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                // 코멘트
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 20,
+                    y: 655,
+                    width: 335,
+                    height: 100,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#000000',
+                        backgroundColor: '#e0e7ff',
+                        padding: '15px',
+                        borderRadius: '15px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 40,
+                    y: 665,
+                    width: 295,
+                    height: 20,
+                    content: '💬 선생님 코멘트',
+                    styles: {
+                        fontSize: '14px',
+                        color: '#4338ca',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 40,
+                    y: 690,
+                    width: 295,
+                    height: 55,
+                    content: '{선생님코멘트}',
+                    dataField: '선생님코멘트',
+                    styles: {
+                        fontSize: '13px',
+                        color: '#3730a3',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.updateColorSelection();
+                this.render();
+                this.renderProperties();
+            },
+            copyHTML() {
+                const textarea = document.getElementById('htmlOutput');
+                textarea.select();
+                document.execCommand('copy');
+                alert('HTML이 클립보드에 복사되었습니다!');
+            },
+
+            closeModal() {
+                document.getElementById('htmlModal').classList.remove('active');
+            },
+            loadPreset4() {
+                // 다크 모드 스타일
+                this.blocks = [];
+                this.nextId = 1;
+                this.selectedBlock = null;
+
+                // 다크 헤더
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 0,
+                    y: 0,
+                    width: 375,
+                    height: 100,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#FFFFFF',
+                        backgroundColor: '#1a202c',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 20,
+                    y: 25,
+                    width: 335,
+                    height: 30,
+                    content: '🌙 Daily Report',
+                    styles: {
+                        fontSize: '26px',
+                        color: '#FFFFFF',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 20,
+                    y: 65,
+                    width: 335,
+                    height: 25,
+                    content: '{날짜}',
+                    dataField: '날짜',
+                    styles: {
+                        fontSize: '14px',
+                        color: '#a0aec0',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                // 학생 카드
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 20,
+                    y: 120,
+                    width: 335,
+                    height: 100,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#FFFFFF',
+                        backgroundColor: '#2d3748',
+                        padding: '20px',
+                        borderRadius: '15px',
+                        borderWidth: '1px',
+                        borderColor: '#4a5568',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 40,
+                    y: 135,
+                    width: 200,
+                    height: 35,
+                    content: '{학생이름}',
+                    dataField: '학생이름',
+                    styles: {
+                        fontSize: '24px',
+                        color: '#63b3ed',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                
+
+                
+
+                
+
+                
+
+                // 시험 카드
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 20,
+                    y: 240,
+                    width: 335,
+                    height: 80,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#FFFFFF',
+                        backgroundColor: '#2d3748',
+                        padding: '20px',
+                        borderRadius: '15px',
+                        borderWidth: '1px',
+                        borderColor: '#4a5568',
+                        textAlign: 'center',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 40,
+                    y: 252,
+                    width: 295,
+                    height: 20,
+                    content: '📝 일일 테스트',
+                    styles: {
+                        fontSize: '14px',
+                        color: '#a0aec0',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 40,
+                    y: 275,
+                    width: 295,
+                    height: 35,
+                    content: '{시험점수}',
+                    dataField: '시험점수',
+                    styles: {
+                        fontSize: '32px',
+                        color: '#fc8181',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                // 숙제
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 20,
+                    y: 340,
+                    width: 335,
+                    height: 90,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#FFFFFF',
+                        backgroundColor: '#2d3748',
+                        padding: '15px',
+                        borderRadius: '15px',
+                        borderWidth: '1px',
+                        borderColor: '#4a5568',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 40,
+                    y: 350,
+                    width: 295,
+                    height: 20,
+                    content: '📖 다음 숙제',
+                    styles: {
+                        fontSize: '14px',
+                        color: '#fbd38d',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 40,
+                    y: 375,
+                    width: 295,
+                    height: 45,
+                    content: '{다음숙제}',
+                    dataField: '다음숙제',
+                    styles: {
+                        fontSize: '13px',
+                        color: '#e2e8f0',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                // 코멘트
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 20,
+                    y: 450,
+                    width: 335,
+                    height: 100,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#FFFFFF',
+                        backgroundColor: '#2d3748',
+                        padding: '15px',
+                        borderRadius: '15px',
+                        borderWidth: '1px',
+                        borderColor: '#4a5568',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 40,
+                    y: 460,
+                    width: 295,
+                    height: 20,
+                    content: '💬 선생님 코멘트',
+                    styles: {
+                        fontSize: '14px',
+                        color: '#90cdf4',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 40,
+                    y: 485,
+                    width: 295,
+                    height: 55,
+                    content: '{선생님코멘트}',
+                    dataField: '선생님코멘트',
+                    styles: {
+                        fontSize: '13px',
+                        color: '#e2e8f0',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.updateColorSelection();
+                this.render();
+                this.renderProperties();
+            },
+
+            loadPreset5() {
+                // 파스텔 스위트 스타일
+                this.blocks = [];
+                this.nextId = 1;
+                this.selectedBlock = null;
+
+                // 파스텔 그라데이션 헤더
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 0,
+                    y: 0,
+                    width: 375,
+                    height: 100,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#5f4b32',
+                        backgroundColor: '#ffecd2',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 20,
+                    y: 25,
+                    width: 335,
+                    height: 30,
+                    content: '🍑 Daily Report',
+                    styles: {
+                        fontSize: '26px',
+                        color: '#ff6b6b',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 20,
+                    y: 65,
+                    width: 335,
+                    height: 25,
+                    content: '{날짜}',
+                    dataField: '날짜',
+                    styles: {
+                        fontSize: '14px',
+                        color: '#8b6347',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                // 학생 카드
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 20,
+                    y: 120,
+                    width: 335,
+                    height: 100,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#5f4b32',
+                        backgroundColor: '#fff5f5',
+                        padding: '20px',
+                        borderRadius: '25px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 40,
+                    y: 135,
+                    width: 200,
+                    height: 35,
+                    content: '{학생이름}',
+                    dataField: '학생이름',
+                    styles: {
+                        fontSize: '24px',
+                        color: '#ff6b6b',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                
+
+                
+
+                
+
+                
+
+                // 시험 카드
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 20,
+                    y: 240,
+                    width: 335,
+                    height: 80,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#5f4b32',
+                        backgroundColor: '#fff5f5',
+                        padding: '20px',
+                        borderRadius: '25px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 40,
+                    y: 252,
+                    width: 295,
+                    height: 20,
+                    content: '📝 일일 테스트',
+                    styles: {
+                        fontSize: '14px',
+                        color: '#8b6347',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 40,
+                    y: 275,
+                    width: 295,
+                    height: 35,
+                    content: '{시험점수}',
+                    dataField: '시험점수',
+                    styles: {
+                        fontSize: '32px',
+                        color: '#ff6b6b',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                // 숙제
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 20,
+                    y: 340,
+                    width: 335,
+                    height: 90,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#5f4b32',
+                        backgroundColor: '#fef3c7',
+                        padding: '15px',
+                        borderRadius: '25px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 40,
+                    y: 350,
+                    width: 295,
+                    height: 20,
+                    content: '📖 다음 숙제',
+                    styles: {
+                        fontSize: '14px',
+                        color: '#d97706',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 40,
+                    y: 375,
+                    width: 295,
+                    height: 45,
+                    content: '{다음숙제}',
+                    dataField: '다음숙제',
+                    styles: {
+                        fontSize: '13px',
+                        color: '#92400e',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                // 코멘트
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 20,
+                    y: 450,
+                    width: 335,
+                    height: 100,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#5f4b32',
+                        backgroundColor: '#e0e7ff',
+                        padding: '15px',
+                        borderRadius: '25px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 40,
+                    y: 460,
+                    width: 295,
+                    height: 20,
+                    content: '💬 선생님 코멘트',
+                    styles: {
+                        fontSize: '14px',
+                        color: '#5b21b6',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 40,
+                    y: 485,
+                    width: 295,
+                    height: 55,
+                    content: '{선생님코멘트}',
+                    dataField: '선생님코멘트',
+                    styles: {
+                        fontSize: '13px',
+                        color: '#6d28d9',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.updateColorSelection();
+                this.render();
+                this.renderProperties();
+            },
+
+            loadPreset6() {
+                // 미니멀 화이트 스타일
+                this.blocks = [];
+                this.nextId = 1;
+                this.selectedBlock = null;
+
+                // 미니멀 헤더
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 0,
+                    y: 0,
+                    width: 375,
+                    height: 80,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#000000',
+                        backgroundColor: '#ffffff',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px 0px 1px 0px',
+                        borderColor: '#e0e0e0',
+                        textAlign: 'center',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 20,
+                    y: 20,
+                    width: 335,
+                    height: 30,
+                    content: 'Daily Report',
+                    styles: {
+                        fontSize: '24px',
+                        color: '#000000',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 20,
+                    y: 55,
+                    width: 335,
+                    height: 20,
+                    content: '{날짜}',
+                    dataField: '날짜',
+                    styles: {
+                        fontSize: '12px',
+                        color: '#666666',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'center',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                // 학생 정보
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 20,
+                    y: 100,
+                    width: 335,
+                    height: 35,
+                    content: '{학생이름}',
+                    dataField: '학생이름',
+                    styles: {
+                        fontSize: '22px',
+                        color: '#000000',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                // 구분선
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 20,
+                    y: 150,
+                    width: 335,
+                    height: 1,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#000000',
+                        backgroundColor: '#e0e0e0',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+                
+
+                
+                
+
+                
+
+                // 시험점수
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 20,
+                    y: 230,
+                    width: 80,
+                    height: 20,
+                    content: '시험점수',
+                    styles: {
+                        fontSize: '13px',
+                        color: '#666666',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 100,
+                    y: 230,
+                    width: 100,
+                    height: 20,
+                    content: '{시험점수}',
+                    dataField: '시험점수',
+                    styles: {
+                        fontSize: '13px',
+                        color: '#000000',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                // 구분선
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 20,
+                    y: 270,
+                    width: 335,
+                    height: 1,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#000000',
+                        backgroundColor: '#e0e0e0',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                // 다음 숙제
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 20,
+                    y: 290,
+                    width: 335,
+                    height: 20,
+                    content: '다음 숙제',
+                    styles: {
+                        fontSize: '14px',
+                        color: '#000000',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 20,
+                    y: 315,
+                    width: 335,
+                    height: 60,
+                    content: '{다음숙제}',
+                    dataField: '다음숙제',
+                    styles: {
+                        fontSize: '13px',
+                        color: '#333333',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                // 구분선
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'box',
+                    x: 20,
+                    y: 390,
+                    width: 335,
+                    height: 1,
+                    content: '',
+                    styles: {
+                        fontSize: '16px',
+                        color: '#000000',
+                        backgroundColor: '#e0e0e0',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                // 선생님 코멘트
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'text',
+                    x: 20,
+                    y: 410,
+                    width: 335,
+                    height: 20,
+                    content: '선생님 코멘트',
+                    styles: {
+                        fontSize: '14px',
+                        color: '#000000',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'bold'
+                    }
+                });
+
+                this.blocks.push({
+                    id: this.nextId++,
+                    type: 'data',
+                    x: 20,
+                    y: 435,
+                    width: 335,
+                    height: 80,
+                    content: '{선생님코멘트}',
+                    dataField: '선생님코멘트',
+                    styles: {
+                        fontSize: '13px',
+                        color: '#333333',
+                        backgroundColor: 'transparent',
+                        padding: '0px',
+                        borderRadius: '0px',
+                        borderWidth: '0px',
+                        borderColor: '#000000',
+                        textAlign: 'left',
+                        fontWeight: 'normal'
+                    }
+                });
+
+                this.updateColorSelection();
+                this.render();
+                this.renderProperties();
+            },
+            updateCanvasSize() {
+                const widthInput = document.getElementById('canvasWidth');
+                const heightInput = document.getElementById('canvasHeight');
+                
+                this.canvasWidth = parseInt(widthInput.value) || 375;
+                this.canvasHeight = parseInt(heightInput.value) || 800;
+                
+                const canvas = document.getElementById('canvas');
+                canvas.style.width = this.canvasWidth + 'px';
+                canvas.style.height = this.canvasHeight + 'px';
+                
+                // 프리셋 선택 초기화
+                document.getElementById('canvasSizePreset').value = '';
+                
+                this.render();
+            },
+
+            applySizePreset() {
+                const preset = document.getElementById('canvasSizePreset').value;
+                if (!preset) return;
+                
+                const [width, height] = preset.split(',').map(n => parseInt(n));
+                
+                document.getElementById('canvasWidth').value = width;
+                document.getElementById('canvasHeight').value = height;
+                
+                this.canvasWidth = width;
+                this.canvasHeight = height;
+                
+                const canvas = document.getElementById('canvas');
+                canvas.style.width = width + 'px';
+                canvas.style.height = height + 'px';
+                
+                this.render();
+            },
+
+
+
+
+
+            exportTemplate() {
+                const canvas = document.getElementById('canvas');
+                const template = {
+                    canvas: { width: canvas.offsetWidth, height: canvas.offsetHeight },
+                    blocks: this.blocks
+                };
+
+                const json = JSON.stringify(template, null, 2);
+                const blob = new Blob([json], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'mobile-report-template.json';
+                a.click();
+                
+                alert('✅ 템플릿이 저장되었습니다!\n\nPython에서 "📄 템플릿 불러오기" 버튼으로 이 파일을 불러오세요!');
+            },
+
+            // 템플릿 불러오기 기능
+            importTemplate(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const template = JSON.parse(e.target.result);
+                        
+                        // 캔버스 크기 설정
+                        if (template.canvas) {
+                            this.canvasWidth = template.canvas.width;
+                            this.canvasHeight = template.canvas.height;
+                            
+                            const canvas = document.getElementById('canvas');
+                            canvas.style.width = this.canvasWidth + 'px';
+                            canvas.style.height = this.canvasHeight + 'px';
+                            
+                            document.getElementById('canvasWidth').value = this.canvasWidth;
+                            document.getElementById('canvasHeight').value = this.canvasHeight;
+                        }
+                        
+                        // 블록 데이터 로드
+                        if (template.blocks) {
+                            this.blocks = template.blocks;
+                            // nextId를 블록의 최대 id + 1로 설정
+                            const maxId = Math.max(...this.blocks.map(b => b.id), 0);
+                            this.nextId = maxId + 1;
+                        }
+                        
+                        // 선택 해제
+                        this.selectedBlock = null;
+                        
+                        // 화면 갱신
+                        this.render();
+                        this.renderProperties();
+                        
+                        alert('✅ 템플릿을 성공적으로 불러왔습니다!');
+                        
+                    } catch (error) {
+                        alert('❌ 템플릿 파일을 불러오는데 실패했습니다.\n\n오류: ' + error.message);
+                        console.error('Template import error:', error);
+                    }
+                };
+                
+                reader.readAsText(file);
+                
+                // 파일 input 초기화 (같은 파일을 다시 선택할 수 있도록)
+                event.target.value = '';
+            },
+
+            // 선택된 블록 복사 기능
+            copySelectedBlock() {
+                if (!this.selectedBlock) {
+                    alert('⚠️ 복사할 블록을 먼저 선택하세요!');
+                    return;
+                }
+                
+                // 선택된 블록을 깊은 복사
+                const copiedBlock = JSON.parse(JSON.stringify(this.selectedBlock));
+                
+                // 새로운 ID 할당
+                copiedBlock.id = this.nextId++;
+                
+                // 위치를 약간 이동 (오른쪽 아래로 10px씩)
+                copiedBlock.x += 10;
+                copiedBlock.y += 10;
+                
+                // 블록 추가
+                this.blocks.push(copiedBlock);
+                
+                // 새로 복사된 블록을 선택
+                this.selectedBlock = copiedBlock;
+                
+                // 화면 갱신
+                this.render();
+                this.renderProperties();
+                
+                console.log('✅ 블록이 복사되었습니다:', copiedBlock);
+            }
+        };
+
+        app.init();
+    </script>
+</body>
+</html>

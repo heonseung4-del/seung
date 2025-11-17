@@ -1,0 +1,163 @@
+# Python
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+.virtualenv/
+
+# PyCharm
+.idea/
+*.iml
+*.iws
+.idea_modules/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# pyenv
+.python-version
+
+# Environments
+.env
+.env.local
+.env.*.local
+
+# Database files
+# 모든 .db 파일 제외 (실제 학생 데이터 포함)
+*.db
+# 하지만 스키마 파일은 Git에 추적 (빈 테이블 구조만)
+!data/database/schema.db
+
+# Backup files
+*.backup
+*.bak
+*~
+*.swp
+*.swo
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# 데이터 파일 (실제 학생 데이터)
+채점결과/
+오답노트/학생별파일/
+학생명단/*.xlsx
+학생명단/*.xls
+
+# OMR 이미지 (용량 큼)
+omr_images/*.jpg
+omr_images/*.png
+omr_images/*.jpeg
+
+# 생성된 PDF 파일
+*.pdf
+오답노트/학생별파일/PDF/
+
+# HWP 파일 (저작권 문제 가능)
+bank/*.hwp
+bank/*.hwpx
+test/**/*.hwp
+test/**/*.hwpx
+test/**/*.hml
+
+# 임시 파일
+modules/temp_charts/*.png
+modules/학생보고서/*.pdf
+report_template/11월*/*.html
+
+# 로그 파일
+*.log
+logs/
+*.log.*
+
+# API 키 및 민감 정보가 포함된 설정 파일
+omr_settings.json
+api_config.json
+modules/api_config.json
+modules/config/ai_settings.json
+killer/config.json
+config/ai_settings.json
+config/killer_config.json
+config/settings.json
+modules/settings.json
+new_killer/settings.json
+
+# Excel 결과 파일
+중간고사_채점결과.xlsx
+modules/중간고사_채점결과.xlsx
+
+# Windows 관련
+*.lnk
+$RECYCLE.BIN/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.dll
+*.dylib
+
+# pytest
+.pytest_cache/
+.tox/
+.coverage
+htmlcov/
+*.cover
+.hypothesis/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+nul
+hwp-metadata-mcp/
+config.json
+test_kakao_auto_save.py test_kakao_debug.py test_report.py
+add_kakao_name_column.py
+backup/

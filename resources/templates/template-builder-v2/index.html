@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📱 Template Builder v2 - 모바일 리포트 템플릿 디자이너</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/canvas.css">
+    <link rel="stylesheet" href="css/panels.css">
+    <link rel="stylesheet" href="css/blocks.css">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Chart.js for Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+</head>
+<body>
+    <!-- Main Container -->
+    <div id="app">
+        <!-- Header / Toolbar -->
+        <header id="toolbar">
+            <div class="toolbar-left">
+                <h1>📱 Template Builder v2</h1>
+            </div>
+            <div class="toolbar-center">
+                <button id="btn-save" class="btn btn-primary" title="템플릿 저장">
+                    <i class="fas fa-save"></i> 💾 템플릿 저장
+                </button>
+                <button id="btn-load" class="btn btn-secondary" title="템플릿 불러오기">
+                    <i class="fas fa-folder-open"></i> 📂 템플릿 불러오기
+                </button>
+                <button id="btn-export" class="btn btn-success" title="HTML 생성">
+                    <i class="fas fa-code"></i> 🔧 HTML 생성
+                </button>
+            </div>
+            <div class="toolbar-right">
+                <button id="btn-preview-toggle" class="btn btn-info" title="프리뷰 모드">
+                    <i class="fas fa-eye"></i> 👁️ 프리뷰
+                </button>
+                <button id="btn-undo" class="btn" title="실행 취소 (Ctrl+Z)">
+                    <i class="fas fa-undo"></i>
+                </button>
+                <button id="btn-redo" class="btn" title="다시 실행 (Ctrl+Y)">
+                    <i class="fas fa-redo"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <div id="main-content">
+            <!-- Left Sidebar: Presets -->
+            <aside id="preset-panel" class="sidebar left">
+                <h2>📋 템플릿 프리셋</h2>
+                <div id="preset-list">
+                    <!-- Preset buttons will be dynamically added -->
+                </div>
+
+                <hr>
+
+                <h3>🧩 블록 추가</h3>
+                <div id="block-palette">
+                    <button class="palette-btn" data-block-type="text">
+                        <i class="fas fa-font"></i> 텍스트
+                    </button>
+                    <button class="palette-btn" data-block-type="data">
+                        <i class="fas fa-database"></i> 데이터
+                    </button>
+                    <button class="palette-btn" data-block-type="box">
+                        <i class="fas fa-square"></i> 박스
+                    </button>
+                    <button class="palette-btn" data-block-type="image">
+                        <i class="fas fa-image"></i> 이미지
+                    </button>
+                    <button class="palette-btn" data-block-type="table">
+                        <i class="fas fa-table"></i> 표
+                    </button>
+                    <button class="palette-btn" data-block-type="chart">
+                        <i class="fas fa-chart-bar"></i> 차트
+                    </button>
+                    <button class="palette-btn" data-block-type="progress">
+                        <i class="fas fa-tasks"></i> 진행바
+                    </button>
+                    <button class="palette-btn" data-block-type="icon">
+                        <i class="fas fa-star"></i> 아이콘
+                    </button>
+                </div>
+
+                <hr>
+
+                <h3>⚙️ 캔버스 설정</h3>
+                <div id="canvas-settings">
+                    <label>
+                        크기 프리셋:
+                        <select id="canvas-size-preset">
+                            <option value="375,667">iPhone SE (375×667)</option>
+                            <option value="390,844">iPhone 14 (390×844)</option>
+                            <option value="393,851">iPhone 14 Pro (393×851)</option>
+                            <option value="414,896">iPhone 14 Plus (414×896)</option>
+                            <option value="360,800">Android 중형 (360×800)</option>
+                            <option value="412,915">Android 대형 (412×915)</option>
+                            <option value="768,1024">iPad (768×1024)</option>
+                            <option value="375,800" selected>커스텀 세로 (375×800)</option>
+                        </select>
+                    </label>
+                    <label>
+                        너비: <input type="number" id="canvas-width" value="375" min="300" max="1000">px
+                    </label>
+                    <label>
+                        높이: <input type="number" id="canvas-height" value="800" min="400" max="1200">px
+                    </label>
+                </div>
+            </aside>
+
+            <!-- Center: Canvas -->
+            <main id="canvas-container">
+                <div id="canvas-wrapper">
+                    <div id="canvas" class="canvas">
+                        <!-- Blocks will be added here dynamically -->
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Sidebar: Property Panel -->
+            <aside id="property-panel" class="sidebar right">
+                <h2>🎨 속성 편집</h2>
+                <div id="property-content">
+                    <p class="placeholder">블록을 선택하세요</p>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Preview Panel (Modal) -->
+        <div id="preview-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>👁️ 실시간 프리뷰</h2>
+                    <button id="btn-close-preview" class="btn-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="preview-controls">
+                        <h3>📝 샘플 데이터</h3>
+                        <div id="sample-data-inputs">
+                            <!-- Sample data inputs will be added dynamically -->
+                        </div>
+                    </div>
+                    <div class="preview-display">
+                        <h3>📱 렌더링 결과</h3>
+                        <div id="preview-area">
+                            <!-- Preview will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden file input for template loading -->
+    <input type="file" id="file-input" accept=".json" style="display: none;">
+
+    <!-- Hidden file input for image upload -->
+    <input type="file" id="image-input" accept="image/*" style="display: none;">
+
+    <!-- Core Scripts -->
+    <script type="module" src="js/core/StateManager.js"></script>
+    <script type="module" src="js/core/EventBus.js"></script>
+    <script type="module" src="js/core/DragDropManager.js"></script>
+
+    <!-- Block Scripts -->
+    <script type="module" src="js/blocks/BaseBlock.js"></script>
+    <script type="module" src="js/blocks/TextBlock.js"></script>
+    <script type="module" src="js/blocks/DataBlock.js"></script>
+    <script type="module" src="js/blocks/BoxBlock.js"></script>
+    <script type="module" src="js/blocks/ImageBlock.js"></script>
+    <script type="module" src="js/blocks/TableBlock.js"></script>
+    <script type="module" src="js/blocks/ChartBlock.js"></script>
+    <script type="module" src="js/blocks/ProgressBlock.js"></script>
+    <script type="module" src="js/blocks/IconBlock.js"></script>
+
+    <!-- Component Scripts -->
+    <script type="module" src="js/components/Canvas.js"></script>
+    <script type="module" src="js/components/PropertyPanel.js"></script>
+    <script type="module" src="js/components/PresetPanel.js"></script>
+    <script type="module" src="js/components/PreviewPanel.js"></script>
+    <script type="module" src="js/components/Toolbar.js"></script>
+
+    <!-- Utility Scripts -->
+    <script type="module" src="js/utils/fileHandler.js"></script>
+    <script type="module" src="js/utils/imageProcessor.js"></script>
+    <script type="module" src="js/utils/templateExporter.js"></script>
+
+    <!-- Data Scripts -->
+    <script type="module" src="js/data/presets.js"></script>
+
+    <!-- Main App Script -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
